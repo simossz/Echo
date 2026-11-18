@@ -3,3 +3,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const Database = require('better-sqlite3');
+
+/** Open the SQLite database, enable WAL, and apply the schema. */
+function initDatabase(config, logger) {
