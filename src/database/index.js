@@ -16,3 +16,5 @@ function initDatabase(config, logger) {
 
   const schema = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8');
   database.exec(schema);
+
+  logger.info(`Database ready at ${dbPath}`);
