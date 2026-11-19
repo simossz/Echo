@@ -11,3 +11,5 @@ function initDatabase(config, logger) {
 
   const database = new Database(dbPath);
   database.pragma('journal_mode = WAL');
+  database.pragma('foreign_keys = ON');
+  database.pragma('busy_timeout = 5000');
