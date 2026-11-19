@@ -8,3 +8,6 @@ const Database = require('better-sqlite3');
 function initDatabase(config, logger) {
   const dbPath = path.resolve(config.databasePath);
   fs.mkdirSync(path.dirname(dbPath), { recursive: true });
+
+  const database = new Database(dbPath);
+  database.pragma('journal_mode = WAL');
