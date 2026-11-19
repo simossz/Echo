@@ -18,3 +18,5 @@ function initDatabase(config, logger) {
   database.exec(schema);
 
   logger.info(`Database ready at ${dbPath}`);
+  return database;
+}
