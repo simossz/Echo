@@ -20,3 +20,5 @@ function initDatabase(config, logger) {
   logger.info(`Database ready at ${dbPath}`);
   return database;
 }
+
+module.exports = { initDatabase };
