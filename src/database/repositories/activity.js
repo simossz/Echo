@@ -8,3 +8,7 @@ module.exports = (db) => ({
       ON CONFLICT(guild_id, channel_id, user_id, day) DO UPDATE SET count = count + 1`)
       .run(guildId, channelId, userId, day);
   },
+
+  topChannels(guildId, since, limit = 5) {
+    return db.prepare(`SELECT channel_id, SUM(count) AS total FROM activity
+      WHERE guild_id = ? AND day >= ? GROUP BY channel_id ORDER BY total DESC LIMIT ?`)
