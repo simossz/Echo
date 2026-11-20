@@ -13,3 +13,7 @@ module.exports = (db) => ({
     return db.prepare('DELETE FROM birthdays WHERE guild_id = ? AND user_id = ?')
       .run(guildId, userId).changes > 0;
   },
+
+  get(guildId, userId) {
+    return db.prepare('SELECT * FROM birthdays WHERE guild_id = ? AND user_id = ?')
+      .get(guildId, userId);
