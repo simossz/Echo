@@ -25,3 +25,6 @@ module.exports = (db) => ({
     return db.prepare('SELECT COALESCE(SUM(count), 0) AS total FROM activity WHERE guild_id = ? AND day >= ?')
       .get(guildId, since).total;
   },
+
+  prune(before) {
+    return db.prepare('DELETE FROM activity WHERE day < ?').run(before).changes;
