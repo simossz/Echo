@@ -6,3 +6,7 @@ module.exports = (db) => ({
       VALUES (?, ?, ?, ?, ?)`).run(guildId, userId, channelId, message, deliverAt);
     return this.get(info.lastInsertRowid);
   },
+
+  get(id) {
+    return db.prepare('SELECT * FROM capsules WHERE id = ?').get(id);
+  },
