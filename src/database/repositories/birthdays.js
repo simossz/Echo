@@ -17,3 +17,7 @@ module.exports = (db) => ({
   get(guildId, userId) {
     return db.prepare('SELECT * FROM birthdays WHERE guild_id = ? AND user_id = ?')
       .get(guildId, userId);
+  },
+
+  list(guildId) {
+    return db.prepare('SELECT * FROM birthdays WHERE guild_id = ? ORDER BY month, day')
