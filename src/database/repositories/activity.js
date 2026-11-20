@@ -28,3 +28,5 @@ module.exports = (db) => ({
 
   prune(before) {
     return db.prepare('DELETE FROM activity WHERE day < ?').run(before).changes;
+  },
+});
