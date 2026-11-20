@@ -22,3 +22,6 @@ module.exports = (db) => ({
   },
 
   total(guildId, since) {
+    return db.prepare('SELECT COALESCE(SUM(count), 0) AS total FROM activity WHERE guild_id = ? AND day >= ?')
+      .get(guildId, since).total;
+  },
