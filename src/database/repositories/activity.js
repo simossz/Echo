@@ -14,3 +14,7 @@ module.exports = (db) => ({
       WHERE guild_id = ? AND day >= ? GROUP BY channel_id ORDER BY total DESC LIMIT ?`)
       .all(guildId, since, limit);
   },
+
+  topAuthors(guildId, since, limit = 5) {
+    return db.prepare(`SELECT user_id, SUM(count) AS total FROM activity
+      WHERE guild_id = ? AND day >= ? GROUP BY user_id ORDER BY total DESC LIMIT ?`)
