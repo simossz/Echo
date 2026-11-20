@@ -10,3 +10,6 @@ module.exports = (db) => ({
   },
 
   remove(guildId, userId) {
+    return db.prepare('DELETE FROM birthdays WHERE guild_id = ? AND user_id = ?')
+      .run(guildId, userId).changes > 0;
+  },
