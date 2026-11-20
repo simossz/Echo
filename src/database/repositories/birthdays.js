@@ -6,3 +6,7 @@ module.exports = (db) => ({
       VALUES (?, ?, ?, ?, ?)
       ON CONFLICT(guild_id, user_id) DO UPDATE SET day = excluded.day, month = excluded.month,
         year = excluded.year, created_at = datetime('now')`)
+      .run(guildId, userId, day, month, year ?? null);
+  },
+
+  remove(guildId, userId) {
