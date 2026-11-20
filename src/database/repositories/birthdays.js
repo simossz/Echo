@@ -32,3 +32,5 @@ module.exports = (db) => ({
   count(guildId) {
     return db.prepare('SELECT COUNT(*) AS total FROM birthdays WHERE guild_id = ?')
       .get(guildId).total;
+  },
+});
