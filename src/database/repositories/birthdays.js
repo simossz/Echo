@@ -23,3 +23,8 @@ module.exports = (db) => ({
     return db.prepare('SELECT * FROM birthdays WHERE guild_id = ? ORDER BY month, day')
       .all(guildId);
   },
+
+  onDate(guildId, day, month) {
+    return db.prepare('SELECT * FROM birthdays WHERE guild_id = ? AND day = ? AND month = ?')
+      .all(guildId, day, month);
+  },
