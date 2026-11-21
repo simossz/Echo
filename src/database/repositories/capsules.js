@@ -21,3 +21,6 @@ module.exports = (db) => ({
   },
 
   countForUser(guildId, userId) {
+    return db.prepare('SELECT COUNT(*) AS total FROM capsules WHERE guild_id = ? AND user_id = ? AND delivered = 0')
+      .get(guildId, userId).total;
+  },
