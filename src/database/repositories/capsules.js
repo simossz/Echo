@@ -12,3 +12,6 @@ module.exports = (db) => ({
   },
 
   due(now) {
+    return db.prepare('SELECT * FROM capsules WHERE delivered = 0 AND deliver_at <= ? ORDER BY deliver_at')
+      .all(now);
+  },
