@@ -18,3 +18,6 @@ module.exports = (db) => ({
 
   markDelivered(id) {
     db.prepare('UPDATE capsules SET delivered = 1 WHERE id = ?').run(id);
+  },
+
+  countForUser(guildId, userId) {
