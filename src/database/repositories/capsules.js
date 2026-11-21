@@ -10,3 +10,5 @@ module.exports = (db) => ({
   get(id) {
     return db.prepare('SELECT * FROM capsules WHERE id = ?').get(id);
   },
+
+  due(now) {
