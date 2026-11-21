@@ -15,3 +15,6 @@ module.exports = (db) => ({
     return db.prepare('SELECT * FROM capsules WHERE delivered = 0 AND deliver_at <= ? ORDER BY deliver_at')
       .all(now);
   },
+
+  markDelivered(id) {
+    db.prepare('UPDATE capsules SET delivered = 1 WHERE id = ?').run(id);
