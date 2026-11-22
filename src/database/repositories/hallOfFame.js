@@ -24,3 +24,6 @@ module.exports = (db) => ({
   },
 
   top(guildId, since, limit = 5) {
+    return db.prepare(`SELECT * FROM hall_of_fame WHERE guild_id = ? AND created_at >= ?
+      ORDER BY reaction_count DESC LIMIT ?`).all(guildId, since, limit);
+  },
