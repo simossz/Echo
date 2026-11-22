@@ -17,3 +17,8 @@ module.exports = (db) => ({
     return db.prepare('SELECT 1 FROM checkins WHERE guild_id = ? AND week_start = ? LIMIT 1')
       .get(guildId, weekStart) !== undefined;
   },
+
+  vote(guildId, weekStart, optionKey) {
+    const result = db.prepare(`UPDATE checkins SET votes = votes + 1
+      WHERE guild_id = ? AND week_start = ? AND option_key = ?`)
+      .run(guildId, weekStart, optionKey);
