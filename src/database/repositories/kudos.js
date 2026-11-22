@@ -21,3 +21,6 @@ module.exports = (db) => ({
 
   topRecipients(guildId, since, limit = 5) {
     return db.prepare(`SELECT recipient_id, COUNT(*) AS total FROM kudos
+      WHERE guild_id = ? AND created_at >= ? GROUP BY recipient_id ORDER BY total DESC LIMIT ?`)
+      .all(guildId, since, limit);
+  },
