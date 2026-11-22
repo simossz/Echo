@@ -11,3 +11,8 @@ module.exports = (db, config) => ({
         config.defaults.recapLimit,
         config.defaults.onThisDayTime,
         config.defaults.checkinDay,
+        config.defaults.checkinTime,
+        config.defaults.birthdayTime,
+        config.defaults.welcomeQuestion,
+      );
+    return this.get(guildId);
