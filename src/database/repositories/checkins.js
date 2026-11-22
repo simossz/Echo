@@ -26,3 +26,7 @@ module.exports = (db) => ({
   },
 
   /** Round-robin rate-limit: one vote per user per option per week. */
+  hasVoted(guildId, weekStart, userId, optionKey) {
+    return db.prepare(`SELECT 1 FROM checkin_votes
+      WHERE guild_id = ? AND week_start = ? AND user_id = ? AND option_key = ? LIMIT 1`)
+      .get(guildId, weekStart, userId, optionKey) !== undefined;
