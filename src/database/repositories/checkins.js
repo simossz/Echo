@@ -30,3 +30,7 @@ module.exports = (db) => ({
     return db.prepare(`SELECT 1 FROM checkin_votes
       WHERE guild_id = ? AND week_start = ? AND user_id = ? AND option_key = ? LIMIT 1`)
       .get(guildId, weekStart, userId, optionKey) !== undefined;
+  },
+
+  recordVote(guildId, weekStart, userId, optionKey) {
+    db.prepare(`INSERT OR IGNORE INTO checkin_votes (guild_id, week_start, user_id, option_key)
