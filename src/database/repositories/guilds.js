@@ -32,3 +32,8 @@ module.exports = (db, config) => ({
     ];
     const entries = Object.entries(patch).filter(([key]) => allowed.includes(key));
     if (!entries.length) return this.ensure(guildId);
+
+    this.ensure(guildId);
+    const columns = entries.map(([key]) => `${key} = ?`).join(', ');
+    db.prepare(`UPDATE guild_settings SET ${columns}, updated_at = datetime('now') WHERE guild_id = ?`)
+      .run(...entries.map(([, value]) => value), guildId);
