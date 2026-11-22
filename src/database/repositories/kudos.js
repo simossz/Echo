@@ -18,3 +18,6 @@ module.exports = (db) => ({
       .get(guildId, since);
     return row.total;
   },
+
+  topRecipients(guildId, since, limit = 5) {
+    return db.prepare(`SELECT recipient_id, COUNT(*) AS total FROM kudos
