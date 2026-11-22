@@ -6,3 +6,7 @@ module.exports = (db) => ({
       VALUES (?, ?, ?, 0)`);
     for (const option of options) insert.run(guildId, weekStart, option.key);
     return this.week(guildId, weekStart);
+  },
+
+  week(guildId, weekStart) {
+    return db.prepare('SELECT * FROM checkins WHERE guild_id = ? AND week_start = ? ORDER BY id')
