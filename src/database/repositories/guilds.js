@@ -3,3 +3,7 @@
 module.exports = (db, config) => ({
   /** Return settings for a guild, creating a default row on first use. */
   ensure(guildId) {
+    db.prepare('INSERT OR IGNORE INTO guild_settings (guild_id, hof_threshold, hof_emoji, recap_limit, onthisday_time, checkin_day, checkin_time, birthday_time, welcome_question) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+      .run(
+        guildId,
+        config.defaults.hofThreshold,
