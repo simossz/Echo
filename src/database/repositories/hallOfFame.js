@@ -9,3 +9,7 @@ module.exports = (db) => ({
       .run(guildId, sourceMessageId, channelId, authorId, content, reactionCount);
     return result.changes > 0 ? this.getBySource(guildId, sourceMessageId) : null;
   },
+
+  getBySource(guildId, sourceMessageId) {
+    return db.prepare('SELECT * FROM hall_of_fame WHERE guild_id = ? AND source_message_id = ?')
+      .get(guildId, sourceMessageId);
