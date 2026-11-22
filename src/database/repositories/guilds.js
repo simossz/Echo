@@ -29,3 +29,6 @@ module.exports = (db, config) => ({
       'hof_threshold', 'hof_emoji', 'recap_limit', 'onthisday_time',
       'checkin_day', 'checkin_time', 'birthday_time', 'welcome_question',
       'setup_complete',
+    ];
+    const entries = Object.entries(patch).filter(([key]) => allowed.includes(key));
+    if (!entries.length) return this.ensure(guildId);
