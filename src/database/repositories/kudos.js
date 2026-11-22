@@ -12,3 +12,6 @@ module.exports = (db) => ({
   get(id) {
     return db.prepare('SELECT * FROM kudos WHERE id = ?').get(id);
   },
+
+  totals(guildId, since) {
+    const row = db.prepare('SELECT COUNT(*) AS total FROM kudos WHERE guild_id = ? AND created_at >= ?')
