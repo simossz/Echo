@@ -34,3 +34,6 @@ module.exports = (db) => ({
 
   recordVote(guildId, weekStart, userId, optionKey) {
     db.prepare(`INSERT OR IGNORE INTO checkin_votes (guild_id, week_start, user_id, option_key)
+      VALUES (?, ?, ?, ?)`).run(guildId, weekStart, userId, optionKey);
+  },
+});
