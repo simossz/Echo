@@ -10,3 +10,7 @@ module.exports = (db) => ({
 
   week(guildId, weekStart) {
     return db.prepare('SELECT * FROM checkins WHERE guild_id = ? AND week_start = ? ORDER BY id')
+      .all(guildId, weekStart);
+  },
+
+  exists(guildId, weekStart) {
