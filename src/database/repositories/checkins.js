@@ -14,3 +14,6 @@ module.exports = (db) => ({
   },
 
   exists(guildId, weekStart) {
+    return db.prepare('SELECT 1 FROM checkins WHERE guild_id = ? AND week_start = ? LIMIT 1')
+      .get(guildId, weekStart) !== undefined;
+  },
