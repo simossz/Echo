@@ -24,3 +24,8 @@ module.exports = (db, config) => ({
 
   set(guildId, patch) {
     const allowed = [
+      'welcome_channel_id', 'kudos_channel_id', 'hof_channel_id',
+      'history_channel_id', 'checkin_channel_id', 'suggestions_channel_id',
+      'hof_threshold', 'hof_emoji', 'recap_limit', 'onthisday_time',
+      'checkin_day', 'checkin_time', 'birthday_time', 'welcome_question',
+      'setup_complete',
