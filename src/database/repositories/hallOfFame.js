@@ -2,3 +2,7 @@
 
 module.exports = (db) => ({
   /** Insert a new entry. Returns false when this message was already archived. */
+  create(guildId, sourceMessageId, channelId, authorId, content, reactionCount) {
+    const result = db.prepare(`INSERT OR IGNORE INTO hall_of_fame
+      (guild_id, source_message_id, channel_id, author_id, content, reaction_count)
+      VALUES (?, ?, ?, ?, ?, ?)`)
