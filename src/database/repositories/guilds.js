@@ -7,3 +7,7 @@ module.exports = (db, config) => ({
       .run(
         guildId,
         config.defaults.hofThreshold,
+        config.defaults.hofEmoji,
+        config.defaults.recapLimit,
+        config.defaults.onThisDayTime,
+        config.defaults.checkinDay,
