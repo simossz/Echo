@@ -27,3 +27,7 @@ module.exports = (db) => ({
     return db.prepare(`SELECT * FROM hall_of_fame WHERE guild_id = ? AND created_at >= ?
       ORDER BY reaction_count DESC LIMIT ?`).all(guildId, since, limit);
   },
+
+  count(guildId, since) {
+    return db.prepare('SELECT COUNT(*) AS total FROM hall_of_fame WHERE guild_id = ? AND created_at >= ?')
+      .get(guildId, since).total;
