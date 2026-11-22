@@ -20,3 +20,7 @@ module.exports = (db, config) => ({
 
   get(guildId) {
     return db.prepare('SELECT * FROM guild_settings WHERE guild_id = ?').get(guildId);
+  },
+
+  set(guildId, patch) {
+    const allowed = [
