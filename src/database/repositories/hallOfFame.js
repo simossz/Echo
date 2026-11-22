@@ -13,3 +13,6 @@ module.exports = (db) => ({
   getBySource(guildId, sourceMessageId) {
     return db.prepare('SELECT * FROM hall_of_fame WHERE guild_id = ? AND source_message_id = ?')
       .get(guildId, sourceMessageId);
+  },
+
+  remove(id) {
