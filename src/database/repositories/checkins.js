@@ -22,3 +22,7 @@ module.exports = (db) => ({
     const result = db.prepare(`UPDATE checkins SET votes = votes + 1
       WHERE guild_id = ? AND week_start = ? AND option_key = ?`)
       .run(guildId, weekStart, optionKey);
+    return result.changes > 0;
+  },
+
+  /** Round-robin rate-limit: one vote per user per option per week. */
