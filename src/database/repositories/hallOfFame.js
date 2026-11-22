@@ -16,3 +16,7 @@ module.exports = (db) => ({
   },
 
   remove(id) {
+    db.prepare('DELETE FROM hall_of_fame WHERE id = ?').run(id);
+  },
+
+  setBoardMessage(id, boardMessageId) {
