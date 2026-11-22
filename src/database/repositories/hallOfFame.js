@@ -20,3 +20,7 @@ module.exports = (db) => ({
   },
 
   setBoardMessage(id, boardMessageId) {
+    db.prepare('UPDATE hall_of_fame SET board_message_id = ? WHERE id = ?').run(boardMessageId, id);
+  },
+
+  top(guildId, since, limit = 5) {
