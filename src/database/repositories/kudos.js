@@ -24,3 +24,4 @@ module.exports = (db) => ({
       WHERE guild_id = ? AND created_at >= ? GROUP BY recipient_id ORDER BY total DESC LIMIT ?`)
       .all(guildId, since, limit);
   },
+});
