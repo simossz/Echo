@@ -6,3 +6,6 @@ module.exports = (db) => ({
     const result = db.prepare(`INSERT OR IGNORE INTO hall_of_fame
       (guild_id, source_message_id, channel_id, author_id, content, reaction_count)
       VALUES (?, ?, ?, ?, ?, ?)`)
+      .run(guildId, sourceMessageId, channelId, authorId, content, reactionCount);
+    return result.changes > 0 ? this.getBySource(guildId, sourceMessageId) : null;
+  },
