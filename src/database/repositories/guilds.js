@@ -16,3 +16,7 @@ module.exports = (db, config) => ({
         config.defaults.welcomeQuestion,
       );
     return this.get(guildId);
+  },
+
+  get(guildId) {
+    return db.prepare('SELECT * FROM guild_settings WHERE guild_id = ?').get(guildId);
