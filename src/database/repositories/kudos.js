@@ -7,3 +7,6 @@ module.exports = (db) => ({
       VALUES (?, ?, ?, ?, ?, ?, ?)`)
       .run(guildId, senderId, recipientId, channelId, message, messageId ?? null, anonymous ? 1 : 0);
     return this.get(info.lastInsertRowid);
+  },
+
+  get(id) {
