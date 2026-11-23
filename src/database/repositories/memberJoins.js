@@ -13,3 +13,5 @@ module.exports = (db) => ({
       AND strftime('%d', joined_at) = ? AND strftime('%m', joined_at) = ?
       AND CAST(strftime('%Y', joined_at) AS INTEGER) < ?`)
       .all(guildId, String(day).padStart(2, '0'), String(month).padStart(2, '0'), currentYear);
+  },
+});
