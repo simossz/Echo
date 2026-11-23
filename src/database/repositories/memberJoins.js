@@ -9,3 +9,5 @@ module.exports = (db) => ({
 
   /** Members whose join day/month matches today, excluding those who joined this year. */
   anniversariesOn(guildId, day, month, currentYear) {
+    return db.prepare(`SELECT * FROM member_joins WHERE guild_id = ?
+      AND strftime('%d', joined_at) = ? AND strftime('%m', joined_at) = ?
