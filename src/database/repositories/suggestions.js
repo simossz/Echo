@@ -2,3 +2,7 @@
 
 module.exports = (db) => ({
   create(guildId, userId, channelId, text, messageId, anonymous) {
+    const info = db.prepare(`INSERT INTO suggestions (guild_id, user_id, channel_id, text, message_id, anonymous)
+      VALUES (?, ?, ?, ?, ?, ?)`).run(guildId, userId, channelId, text, messageId ?? null, anonymous ? 1 : 0);
+    return this.get(info.lastInsertRowid);
+  },
