@@ -6,3 +6,6 @@ module.exports = (db) => ({
       ON CONFLICT(guild_id, user_id) DO UPDATE SET joined_at = excluded.joined_at`)
       .run(guildId, userId, joinedAt);
   },
+
+  /** Members whose join day/month matches today, excluding those who joined this year. */
+  anniversariesOn(guildId, day, month, currentYear) {
