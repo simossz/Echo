@@ -11,3 +11,5 @@ module.exports = (db) => ({
   anniversariesOn(guildId, day, month, currentYear) {
     return db.prepare(`SELECT * FROM member_joins WHERE guild_id = ?
       AND strftime('%d', joined_at) = ? AND strftime('%m', joined_at) = ?
+      AND CAST(strftime('%Y', joined_at) AS INTEGER) < ?`)
+      .all(guildId, String(day).padStart(2, '0'), String(month).padStart(2, '0'), currentYear);
