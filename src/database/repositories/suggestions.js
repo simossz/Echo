@@ -6,3 +6,6 @@ module.exports = (db) => ({
       VALUES (?, ?, ?, ?, ?, ?)`).run(guildId, userId, channelId, text, messageId ?? null, anonymous ? 1 : 0);
     return this.get(info.lastInsertRowid);
   },
+
+  get(id) {
+    return db.prepare('SELECT * FROM suggestions WHERE id = ?').get(id);
