@@ -20,3 +20,7 @@ module.exports = (db) => ({
   voteOf(id, userId) {
     return db.prepare('SELECT vote FROM suggestion_votes WHERE suggestion_id = ? AND user_id = ?')
       .get(id, userId)?.vote ?? null;
+  },
+
+  recordVote(id, userId, vote) {
+    db.prepare(`INSERT INTO suggestion_votes (suggestion_id, user_id, vote) VALUES (?, ?, ?)
