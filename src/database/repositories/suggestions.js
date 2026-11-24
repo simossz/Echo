@@ -9,3 +9,7 @@ module.exports = (db) => ({
 
   get(id) {
     return db.prepare('SELECT * FROM suggestions WHERE id = ?').get(id);
+  },
+
+  vote(id, delta) {
+    const column = delta > 0 ? 'upvotes' : 'downvotes';
