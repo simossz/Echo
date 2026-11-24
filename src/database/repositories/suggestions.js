@@ -16,3 +16,7 @@ module.exports = (db) => ({
     db.prepare(`UPDATE suggestions SET ${column} = ${column} + 1 WHERE id = ?`).run(id);
     return this.get(id);
   },
+
+  voteOf(id, userId) {
+    return db.prepare('SELECT vote FROM suggestion_votes WHERE suggestion_id = ? AND user_id = ?')
+      .get(id, userId)?.vote ?? null;
