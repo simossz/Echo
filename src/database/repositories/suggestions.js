@@ -27,3 +27,7 @@ module.exports = (db) => ({
       ON CONFLICT(suggestion_id, user_id) DO UPDATE SET vote = excluded.vote`)
       .run(id, userId, vote);
   },
+
+  count(guildId, since) {
+    return db.prepare('SELECT COUNT(*) AS total FROM suggestions WHERE guild_id = ? AND created_at >= ?')
+      .get(guildId, since).total;
