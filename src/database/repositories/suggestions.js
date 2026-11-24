@@ -24,3 +24,6 @@ module.exports = (db) => ({
 
   recordVote(id, userId, vote) {
     db.prepare(`INSERT INTO suggestion_votes (suggestion_id, user_id, vote) VALUES (?, ?, ?)
+      ON CONFLICT(suggestion_id, user_id) DO UPDATE SET vote = excluded.vote`)
+      .run(id, userId, vote);
+  },
