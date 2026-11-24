@@ -13,3 +13,6 @@ module.exports = (db) => ({
 
   vote(id, delta) {
     const column = delta > 0 ? 'upvotes' : 'downvotes';
+    db.prepare(`UPDATE suggestions SET ${column} = ${column} + 1 WHERE id = ?`).run(id);
+    return this.get(id);
+  },
