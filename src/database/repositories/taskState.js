@@ -17,3 +17,4 @@ module.exports = (db) => ({
     this.set(key, value);
     return true;
   },
+});
