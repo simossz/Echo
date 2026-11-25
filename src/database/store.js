@@ -9,3 +9,6 @@ function createStore(database, config) {
     raw: database,
     guilds: require('./repositories/guilds')(database, config),
     birthdays: require('./repositories/birthdays')(database),
+    memberJoins: require('./repositories/memberJoins')(database),
+    capsules: require('./repositories/capsules')(database),
+    kudos: require('./repositories/kudos')(database),
