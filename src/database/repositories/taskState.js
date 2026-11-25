@@ -10,3 +10,5 @@ module.exports = (db) => ({
       ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = datetime('now')`)
       .run(key, String(value));
   },
+
+  claim(key, value) {
