@@ -4,3 +4,7 @@ module.exports = (db) => ({
   get(key) {
     return db.prepare('SELECT value FROM task_state WHERE key = ?').get(key)?.value ?? null;
   },
+
+  set(key, value) {
+    db.prepare(`INSERT INTO task_state (key, value) VALUES (?, ?)
+      ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = datetime('now')`)
