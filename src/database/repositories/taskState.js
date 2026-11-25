@@ -8,3 +8,5 @@ module.exports = (db) => ({
   set(key, value) {
     db.prepare(`INSERT INTO task_state (key, value) VALUES (?, ?)
       ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = datetime('now')`)
+      .run(key, String(value));
+  },
