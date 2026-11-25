@@ -43,3 +43,18 @@ CREATE TABLE IF NOT EXISTS capsules (
   guild_id    TEXT NOT NULL,
   user_id     TEXT NOT NULL,
   channel_id  TEXT NOT NULL,
+  message     TEXT NOT NULL,
+  deliver_at  INTEGER NOT NULL,
+  delivered   INTEGER NOT NULL DEFAULT 0,
+  created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_capsules_due ON capsules (delivered, deliver_at);
+
+CREATE TABLE IF NOT EXISTS kudos (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  guild_id    TEXT NOT NULL,
+  sender_id   TEXT NOT NULL,
+  recipient_id TEXT NOT NULL,
+  channel_id  TEXT NOT NULL,
+  message_id  TEXT,
+  message     TEXT NOT NULL,
