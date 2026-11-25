@@ -58,3 +58,17 @@ CREATE TABLE IF NOT EXISTS kudos (
   channel_id  TEXT NOT NULL,
   message_id  TEXT,
   message     TEXT NOT NULL,
+  anonymous   INTEGER NOT NULL DEFAULT 0,
+  created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_kudos_guild ON kudos (guild_id, created_at);
+
+CREATE TABLE IF NOT EXISTS hall_of_fame (
+  id               INTEGER PRIMARY KEY AUTOINCREMENT,
+  guild_id         TEXT NOT NULL,
+  source_message_id TEXT NOT NULL,
+  channel_id       TEXT NOT NULL,
+  author_id        TEXT NOT NULL,
+  content          TEXT,
+  reaction_count   INTEGER NOT NULL DEFAULT 0,
+  board_message_id TEXT,
