@@ -72,3 +72,18 @@ CREATE TABLE IF NOT EXISTS hall_of_fame (
   content          TEXT,
   reaction_count   INTEGER NOT NULL DEFAULT 0,
   board_message_id TEXT,
+  created_at       TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (guild_id, source_message_id)
+);
+CREATE INDEX IF NOT EXISTS idx_hof_guild ON hall_of_fame (guild_id, created_at);
+
+CREATE TABLE IF NOT EXISTS suggestions (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  guild_id    TEXT NOT NULL,
+  user_id     TEXT NOT NULL,
+  channel_id  TEXT NOT NULL,
+  message_id  TEXT,
+  text        TEXT NOT NULL,
+  anonymous   INTEGER NOT NULL DEFAULT 0,
+  upvotes     INTEGER NOT NULL DEFAULT 0,
+  downvotes   INTEGER NOT NULL DEFAULT 0,
