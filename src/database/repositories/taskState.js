@@ -12,3 +12,6 @@ module.exports = (db) => ({
   },
 
   claim(key, value) {
+    const existing = this.get(key);
+    if (existing === String(value)) return false;
+    this.set(key, value);
