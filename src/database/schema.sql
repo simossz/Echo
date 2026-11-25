@@ -13,3 +13,18 @@ CREATE TABLE IF NOT EXISTS guild_settings (
   hof_emoji               TEXT NOT NULL DEFAULT '⭐',
   recap_limit             INTEGER NOT NULL DEFAULT 50,
   onthisday_time          TEXT NOT NULL DEFAULT '09:00',
+  checkin_day             INTEGER NOT NULL DEFAULT 1,
+  checkin_time            TEXT NOT NULL DEFAULT '15:00',
+  birthday_time           TEXT NOT NULL DEFAULT '09:00',
+  welcome_question        TEXT NOT NULL DEFAULT 'What made you join this community?',
+  setup_complete          INTEGER NOT NULL DEFAULT 0,
+  updated_at              TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS birthdays (
+  guild_id    TEXT NOT NULL,
+  user_id     TEXT NOT NULL,
+  day         INTEGER NOT NULL,
+  month       INTEGER NOT NULL,
+  year        INTEGER,
+  created_at  TEXT NOT NULL DEFAULT (datetime('now')),
