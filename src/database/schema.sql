@@ -102,3 +102,18 @@ CREATE TABLE IF NOT EXISTS checkins (
 CREATE TABLE IF NOT EXISTS suggestion_votes (
   suggestion_id INTEGER NOT NULL,
   user_id       TEXT NOT NULL,
+  vote          TEXT NOT NULL,
+  PRIMARY KEY (suggestion_id, user_id)
+);
+
+CREATE TABLE IF NOT EXISTS checkin_votes (
+  guild_id    TEXT NOT NULL,
+  week_start  TEXT NOT NULL,
+  user_id     TEXT NOT NULL,
+  option_key  TEXT NOT NULL,
+  created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (guild_id, week_start, user_id, option_key)
+);
+
+CREATE TABLE IF NOT EXISTS activity (
+  guild_id    TEXT NOT NULL,
