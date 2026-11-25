@@ -12,3 +12,5 @@ function createStore(database, config) {
     memberJoins: require('./repositories/memberJoins')(database),
     capsules: require('./repositories/capsules')(database),
     kudos: require('./repositories/kudos')(database),
+    hallOfFame: require('./repositories/hallOfFame')(database),
+    suggestions: require('./repositories/suggestions')(database),
