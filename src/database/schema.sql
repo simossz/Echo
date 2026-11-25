@@ -117,3 +117,16 @@ CREATE TABLE IF NOT EXISTS checkin_votes (
 
 CREATE TABLE IF NOT EXISTS activity (
   guild_id    TEXT NOT NULL,
+  channel_id  TEXT NOT NULL,
+  user_id     TEXT NOT NULL,
+  day         TEXT NOT NULL,
+  count       INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (guild_id, channel_id, user_id, day)
+);
+CREATE INDEX IF NOT EXISTS idx_activity_day ON activity (guild_id, day);
+
+CREATE TABLE IF NOT EXISTS task_state (
+  key         TEXT PRIMARY KEY,
+  value       TEXT NOT NULL,
+  updated_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
