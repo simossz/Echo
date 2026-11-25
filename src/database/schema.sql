@@ -87,3 +87,18 @@ CREATE TABLE IF NOT EXISTS suggestions (
   anonymous   INTEGER NOT NULL DEFAULT 0,
   upvotes     INTEGER NOT NULL DEFAULT 0,
   downvotes   INTEGER NOT NULL DEFAULT 0,
+  created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS checkins (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  guild_id    TEXT NOT NULL,
+  week_start  TEXT NOT NULL,
+  option_key  TEXT NOT NULL,
+  votes       INTEGER NOT NULL DEFAULT 0,
+  UNIQUE (guild_id, week_start, option_key)
+);
+
+CREATE TABLE IF NOT EXISTS suggestion_votes (
+  suggestion_id INTEGER NOT NULL,
+  user_id       TEXT NOT NULL,
