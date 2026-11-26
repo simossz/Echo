@@ -14,3 +14,6 @@ function createStore(database, config) {
     kudos: require('./repositories/kudos')(database),
     hallOfFame: require('./repositories/hallOfFame')(database),
     suggestions: require('./repositories/suggestions')(database),
+    checkins: require('./repositories/checkins')(database),
+    activity: require('./repositories/activity')(database),
+    taskState: require('./repositories/taskState')(database),
