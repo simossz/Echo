@@ -19,3 +19,5 @@ function createStore(database, config) {
     taskState: require('./repositories/taskState')(database),
   };
 }
+
+module.exports = { createStore };
