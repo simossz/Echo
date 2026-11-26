@@ -17,3 +17,5 @@ function createStore(database, config) {
     checkins: require('./repositories/checkins')(database),
     activity: require('./repositories/activity')(database),
     taskState: require('./repositories/taskState')(database),
+  };
+}
