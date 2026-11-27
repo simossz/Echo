@@ -7,3 +7,11 @@
  * completions API using Node 18+ global fetch. Otherwise a deterministic
  * extractive fallback is used so the bot works with zero external services.
  *
+ * To plug in another provider, replace `callProvider()` below.
+ */
+function createAIService(config, logger) {
+  async function callProvider(messages) {
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
