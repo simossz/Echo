@@ -32,3 +32,11 @@ function createAIService(config, logger) {
           },
         ],
       }),
+    });
+
+    if (!response.ok) throw new Error(`AI provider returned ${response.status}`);
+    const data = await response.json();
+    return data.choices?.[0]?.message?.content?.trim() || null;
+  }
+
+  function fallback(messages) {
