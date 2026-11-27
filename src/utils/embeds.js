@@ -18,3 +18,8 @@ function embed(options = {}) {
     .setTimestamp(options.timestamp ?? new Date());
 
   if (options.title) builder.setTitle(options.title);
+  if (options.description) builder.setDescription(options.description);
+  if (options.url) builder.setURL(options.url);
+  if (options.author) builder.setAuthor(options.author);
+  if (options.footer !== false) {
+    builder.setFooter({ text: options.footerText || 'Echo · community memory' });
