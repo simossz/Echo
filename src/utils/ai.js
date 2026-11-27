@@ -15,3 +15,11 @@ function createAIService(config, logger) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        Authorization: `Bearer ${config.openaiApiKey}`,
+      },
+      body: JSON.stringify({
+        model: config.openaiModel,
+        temperature: 0.4,
+        max_tokens: 500,
+        messages: [
+          {
