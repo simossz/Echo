@@ -13,3 +13,8 @@ const COLORS = {
 
 /** Build an embed with Echo's default accent color and footer. */
 function embed(options = {}) {
+  const builder = new EmbedBuilder()
+    .setColor(options.color ?? COLORS.primary)
+    .setTimestamp(options.timestamp ?? new Date());
+
+  if (options.title) builder.setTitle(options.title);
