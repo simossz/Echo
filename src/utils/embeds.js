@@ -27,3 +27,9 @@ function embed(options = {}) {
   if (options.fields?.length) builder.addFields(options.fields);
   if (options.thumbnail) builder.setThumbnail(options.thumbnail);
   if (options.image) builder.setImage(options.image);
+
+  return builder;
+}
+
+const success = (title, description) =>
+  embed({ title, description, color: COLORS.success });
