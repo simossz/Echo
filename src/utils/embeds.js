@@ -8,3 +8,8 @@ const COLORS = {
   warning: 0xfee75c,
   error: 0xed4245,
   gold: 0xf1c40f,
+  purple: 0x9b59b6,
+};
+
+/** Build an embed with Echo's default accent color and footer. */
+function embed(options = {}) {
