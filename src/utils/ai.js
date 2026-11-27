@@ -23,3 +23,12 @@ function createAIService(config, logger) {
         max_tokens: 500,
         messages: [
           {
+            role: 'system',
+            content: 'You summarize Discord conversations for community members in clean, friendly English bullet points. Be concise and factual. Return only bullet points.',
+          },
+          {
+            role: 'user',
+            content: messages.map((m) => `${m.author}: ${m.content}`).join('\n').slice(0, 12000),
+          },
+        ],
+      }),
