@@ -57,3 +57,11 @@ function createAIService(config, logger) {
   }
 
   return {
+    async summarize(messages) {
+      if (config.openaiApiKey) {
+        try {
+          const result = await callProvider(messages);
+          if (result) return result;
+        } catch (error) {
+          logger.warn('AI provider failed, using extractive fallback:', error.message);
+        }
