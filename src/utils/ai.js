@@ -65,3 +65,10 @@ function createAIService(config, logger) {
         } catch (error) {
           logger.warn('AI provider failed, using extractive fallback:', error.message);
         }
+      }
+      return fallback(messages);
+    },
+  };
+}
+
+module.exports = { createAIService };
