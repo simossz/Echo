@@ -40,3 +40,11 @@ function createAIService(config, logger) {
   }
 
   function fallback(messages) {
+    const ranked = messages
+      .filter((m) => m.content && m.content.length > 3)
+      .map((m) => ({ ...m, score: (m.reactions || 0) * 20 + Math.min(m.content.length, 300) }))
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 6);
+
+    if (!ranked.length) return '- No messages were available to summarize.';
+    return ranked
