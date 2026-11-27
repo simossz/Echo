@@ -33,3 +33,8 @@ function embed(options = {}) {
 
 const success = (title, description) =>
   embed({ title, description, color: COLORS.success });
+
+const error = (title, description) =>
+  embed({ title, description, color: COLORS.error });
+
+const info = (title, description) =>
