@@ -48,3 +48,12 @@ function createAIService(config, logger) {
 
     if (!ranked.length) return '- No messages were available to summarize.';
     return ranked
+      .map((m) => {
+        const text = m.content.replace(/\s+/g, ' ').trim().slice(0, 180);
+        const suffix = text.length < m.content.trim().length ? '…' : '';
+        return `- **${m.author}**: ${text}${suffix}`;
+      })
+      .join('\n');
+  }
+
+  return {
