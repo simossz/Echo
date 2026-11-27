@@ -23,3 +23,7 @@ function embed(options = {}) {
   if (options.author) builder.setAuthor(options.author);
   if (options.footer !== false) {
     builder.setFooter({ text: options.footerText || 'Echo · community memory' });
+  }
+  if (options.fields?.length) builder.addFields(options.fields);
+  if (options.thumbnail) builder.setThumbnail(options.thumbnail);
+  if (options.image) builder.setImage(options.image);
