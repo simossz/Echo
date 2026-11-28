@@ -38,3 +38,6 @@ const error = (title, description) =>
   embed({ title, description, color: COLORS.error });
 
 const info = (title, description) =>
+  embed({ title, description, color: COLORS.primary });
+
+module.exports = { COLORS, embed, success, error, info };
