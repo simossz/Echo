@@ -26,3 +26,5 @@ function createLogger(config) {
     error: (message, meta) => emit('error', message, meta),
   };
 }
+
+module.exports = { createLogger };
