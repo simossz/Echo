@@ -11,3 +11,8 @@ function createLogger(config) {
     const tag = level.toUpperCase().padEnd(5);
     const line = `[${stamp}] ${tag} ${message}`;
     const target = level === 'error' ? console.error : level === 'warn' ? console.warn : console.log;
+
+    if (meta !== undefined) {
+      target(line, meta);
+    } else {
+      target(line);
