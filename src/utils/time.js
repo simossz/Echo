@@ -75,3 +75,11 @@ function formatDuration(ms) {
 }
 
 module.exports = {
+  discordTimestamp,
+  matchesClock,
+  isoWeekKey,
+  localDayKey,
+  weekStartKey,
+  parseFuture,
+  formatDuration,
+};
