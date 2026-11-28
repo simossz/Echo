@@ -46,3 +46,13 @@ function weekStartKey(date) {
  * Supports: 1d, 7d, 1w, 1m, 2h, or a JS Date-parseable string.
  * Returns null when invalid.
  */
+function parseFuture(value) {
+  if (!value) return null;
+  const match = /^(\d+)\s*(m|h|d|w|mo)$/i.exec(String(value).trim());
+  if (match) {
+    const amount = Number(match[1]);
+    const unit = match[2].toLowerCase();
+    const multipliers = {
+      m: 60 * 1000,
+      h: 60 * 60 * 1000,
+      d: 24 * 60 * 60 * 1000,
