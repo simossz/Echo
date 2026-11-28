@@ -56,3 +56,11 @@ function parseFuture(value) {
       m: 60 * 1000,
       h: 60 * 60 * 1000,
       d: 24 * 60 * 60 * 1000,
+      w: 7 * 24 * 60 * 60 * 1000,
+      mo: 30 * 24 * 60 * 60 * 1000,
+    };
+    return new Date(Date.now() + amount * multipliers[unit]);
+  }
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+}
