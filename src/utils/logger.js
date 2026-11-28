@@ -9,3 +9,5 @@ function createLogger(config) {
     if (LEVELS[level] < threshold) return;
     const stamp = new Date().toISOString();
     const tag = level.toUpperCase().padEnd(5);
+    const line = `[${stamp}] ${tag} ${message}`;
+    const target = level === 'error' ? console.error : level === 'warn' ? console.warn : console.log;
