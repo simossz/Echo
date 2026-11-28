@@ -37,3 +37,12 @@ function localDayKey(date) {
 function weekStartKey(date) {
   const copy = new Date(date.getFullYear(), date.getMonth(), date.getDate());
   const day = (copy.getDay() + 6) % 7;
+  copy.setDate(copy.getDate() - day);
+  return localDayKey(copy);
+}
+
+/**
+ * Parse a quick interval used by /capsule.
+ * Supports: 1d, 7d, 1w, 1m, 2h, or a JS Date-parseable string.
+ * Returns null when invalid.
+ */
