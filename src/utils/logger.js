@@ -4,3 +4,8 @@ const LEVELS = { debug: 10, info: 20, warn: 30, error: 40 };
 
 function createLogger(config) {
   const threshold = LEVELS[config.logLevel] ?? LEVELS.info;
+
+  function emit(level, message, meta) {
+    if (LEVELS[level] < threshold) return;
+    const stamp = new Date().toISOString();
+    const tag = level.toUpperCase().padEnd(5);
