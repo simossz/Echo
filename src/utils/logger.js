@@ -23,3 +23,6 @@ function createLogger(config) {
     debug: (message, meta) => emit('debug', message, meta),
     info: (message, meta) => emit('info', message, meta),
     warn: (message, meta) => emit('warn', message, meta),
+    error: (message, meta) => emit('error', message, meta),
+  };
+}
