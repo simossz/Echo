@@ -10,3 +10,7 @@ function createWikiService(logger) {
       const url = `https://api.wikimedia.org/core/v1/wikipedia/en/onthisday/selected/${month}/${day}`;
       try {
         const response = await fetch(url, {
+          headers: { 'User-Agent': 'EchoDiscordBot/1.0 (community memory bot)' },
+        });
+        if (!response.ok) throw new Error(`Wikimedia returned ${response.status}`);
+        const data = await response.json();
