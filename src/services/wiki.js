@@ -17,3 +17,7 @@ function createWikiService(logger) {
         const events = data.selected || [];
         if (!events.length) return null;
         const picked = events[Math.floor(Math.random() * events.length)];
+        return {
+          year: picked.year,
+          text: picked.text,
+          pages: (picked.pages || []).slice(0, 3),
