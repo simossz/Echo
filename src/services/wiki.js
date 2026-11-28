@@ -14,3 +14,6 @@ function createWikiService(logger) {
         });
         if (!response.ok) throw new Error(`Wikimedia returned ${response.status}`);
         const data = await response.json();
+        const events = data.selected || [];
+        if (!events.length) return null;
+        const picked = events[Math.floor(Math.random() * events.length)];
