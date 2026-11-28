@@ -27,3 +27,13 @@ function isoWeekKey(date) {
 
 /** YYYY-MM-DD using the wall-clock values of a Date (timezone-safe for schedulers). */
 function localDayKey(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+/** Start of the week (Monday) as YYYY-MM-DD. */
+function weekStartKey(date) {
+  const copy = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const day = (copy.getDay() + 6) % 7;
