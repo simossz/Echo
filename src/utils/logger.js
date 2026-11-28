@@ -16,3 +16,5 @@ function createLogger(config) {
       target(line, meta);
     } else {
       target(line);
+    }
+  }
