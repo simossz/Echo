@@ -16,3 +16,12 @@ module.exports = {
     .addSubcommand((sub) => sub
       .setName('remove')
       .setDescription('Remove your birthday from Echo'))
+    .addSubcommand((sub) => sub
+      .setName('list')
+      .setDescription('List all registered birthdays in this server')),
+
+  async execute(interaction) {
+    const { db } = interaction.client.services;
+    const subcommand = interaction.options.getSubcommand();
+
+    if (subcommand === 'set') {
