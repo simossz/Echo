@@ -25,3 +25,7 @@ function createWikiService(logger) {
       } catch (error) {
         logger.warn('On This Day fetch failed:', error.message);
         return null;
+      }
+    },
+  };
+}
