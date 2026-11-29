@@ -34,3 +34,11 @@ module.exports = {
         return interaction.reply({
           embeds: [embed({ title: 'Invalid date', description: 'That day and month do not form a real date. Please check your input.', color: COLORS.error })],
           ephemeral: true,
+        });
+      }
+
+      db.birthdays.set(interaction.guildId, interaction.user.id, day, month, year);
+      return interaction.reply({
+        embeds: [embed({
+          title: 'Birthday saved',
+          description: `Echo will wish you a happy birthday on **${day}/${month}**${year ? ` (you turn ${new Date().getFullYear() - year} that year)` : ''}.`,
