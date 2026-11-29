@@ -51,3 +51,11 @@ module.exports = {
     if (subcommand === 'remove') {
       const removed = db.birthdays.remove(interaction.guildId, interaction.user.id);
       return interaction.reply({
+        embeds: [embed({
+          title: removed ? 'Birthday removed' : 'No birthday stored',
+          description: removed ? 'Your birthday is no longer registered in this server.' : 'You had not registered a birthday here.',
+          color: removed ? COLORS.success : COLORS.warning,
+        })],
+        ephemeral: true,
+      });
+    }
