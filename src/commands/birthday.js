@@ -59,3 +59,13 @@ module.exports = {
         ephemeral: true,
       });
     }
+
+    const list = db.birthdays.list(interaction.guildId);
+    const body = list.length
+      ? list.slice(0, 20).map((entry) => `**${String(entry.day).padStart(2, '0')}/${String(entry.month).padStart(2, '0')}** — <@${entry.user_id}>`).join('\n')
+      : 'No birthdays registered yet. Use `/birthday set` to add yours.';
+
+    return interaction.reply({
+      embeds: [embed({
+        title: 'Community birthdays',
+        description: body,
