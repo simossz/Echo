@@ -25,3 +25,12 @@ module.exports = {
     const subcommand = interaction.options.getSubcommand();
 
     if (subcommand === 'set') {
+      const day = interaction.options.getInteger('day');
+      const month = interaction.options.getInteger('month');
+      const year = interaction.options.getInteger('year');
+
+      const check = new Date(year || 2000, month - 1, day);
+      if (check.getMonth() !== month - 1 || check.getDate() !== day) {
+        return interaction.reply({
+          embeds: [embed({ title: 'Invalid date', description: 'That day and month do not form a real date. Please check your input.', color: COLORS.error })],
+          ephemeral: true,
