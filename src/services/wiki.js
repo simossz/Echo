@@ -29,3 +29,5 @@ function createWikiService(logger) {
     },
   };
 }
+
+module.exports = { createWikiService };
