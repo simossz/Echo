@@ -42,3 +42,12 @@ module.exports = {
         embeds: [embed({
           title: 'Birthday saved',
           description: `Echo will wish you a happy birthday on **${day}/${month}**${year ? ` (you turn ${new Date().getFullYear() - year} that year)` : ''}.`,
+          color: COLORS.success,
+        })],
+        ephemeral: true,
+      });
+    }
+
+    if (subcommand === 'remove') {
+      const removed = db.birthdays.remove(interaction.guildId, interaction.user.id);
+      return interaction.reply({
