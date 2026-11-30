@@ -31,3 +31,9 @@ module.exports = {
     if (!deliverAt || deliverAt.getTime() <= Date.now()) {
       return interaction.reply({
         embeds: [embed({ title: 'Invalid date', description: 'Choose a future date or a valid interval.', color: COLORS.error })],
+        ephemeral: true,
+      });
+    }
+
+    try {
+      const capsule = db.capsules.create(interaction.guildId, interaction.user.id, channel.id, message, deliverAt.getTime());
