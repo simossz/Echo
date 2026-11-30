@@ -24,3 +24,10 @@ module.exports = {
     const { db, logger } = interaction.client.services;
     const message = interaction.options.getString('message');
     const channel = interaction.options.getChannel('channel');
+    const when = interaction.options.getString('when');
+    const datetime = interaction.options.getString('datetime');
+    const deliverAt = parseFuture(datetime || when);
+
+    if (!deliverAt || deliverAt.getTime() <= Date.now()) {
+      return interaction.reply({
+        embeds: [embed({ title: 'Invalid date', description: 'Choose a future date or a valid interval.', color: COLORS.error })],
