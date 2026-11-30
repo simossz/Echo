@@ -69,3 +69,10 @@ module.exports = {
       embeds: [embed({
         title: 'Community birthdays',
         description: body,
+        color: COLORS.primary,
+        footerText: `${list.length} registered${list.length > 20 ? ' · showing first 20' : ''}`,
+      })],
+      ephemeral: true,
+    });
+  },
+};
