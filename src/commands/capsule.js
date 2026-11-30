@@ -11,3 +11,10 @@ module.exports = {
     .addStringOption((option) => option.setName('message').setDescription('The message to seal in the capsule').setRequired(true).setMaxLength(1000))
     .addChannelOption((option) => option.setName('channel').setDescription('Where Echo should reopen the capsule').setRequired(true).addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement))
     .addStringOption((option) => option
+      .setName('when')
+      .setDescription('Quick interval (ignored if datetime is provided)')
+      .addChoices(
+        { name: 'In 1 day', value: '1d' },
+        { name: 'In 1 week', value: '1w' },
+        { name: 'In 1 month', value: '1mo' },
+      ))
