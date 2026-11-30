@@ -18,3 +18,9 @@ module.exports = {
         { name: 'In 1 week', value: '1w' },
         { name: 'In 1 month', value: '1mo' },
       ))
+    .addStringOption((option) => option.setName('datetime').setDescription('Exact date/time, e.g. 2027-01-01T12:00:00Z')),
+
+  async execute(interaction) {
+    const { db, logger } = interaction.client.services;
+    const message = interaction.options.getString('message');
+    const channel = interaction.options.getChannel('channel');
