@@ -16,3 +16,9 @@ module.exports = {
     const recipient = interaction.options.getUser('member');
     const message = interaction.options.getString('message');
     const anonymous = interaction.options.getBoolean('anonymous') || false;
+    const settings = db.guilds.ensure(interaction.guildId);
+    const target = interaction.guild.channels.cache.get(settings.kudos_channel_id) || interaction.channel;
+
+    const kudosEmbed = embed({
+      title: 'Kudos',
+      description: `> ${message}`,
