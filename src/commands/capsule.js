@@ -44,3 +44,9 @@ module.exports = {
           color: COLORS.success,
           footerText: `Capsule #${capsule.id}`,
         })],
+        ephemeral: true,
+      });
+    } catch (error) {
+      logger.error('Capsule creation failed:', error);
+      return interaction.reply({
+        embeds: [embed({ title: 'Could not seal capsule', description: 'Something went wrong. Please try again.', color: COLORS.error })],
