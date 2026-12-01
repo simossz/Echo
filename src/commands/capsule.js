@@ -50,3 +50,8 @@ module.exports = {
       logger.error('Capsule creation failed:', error);
       return interaction.reply({
         embeds: [embed({ title: 'Could not seal capsule', description: 'Something went wrong. Please try again.', color: COLORS.error })],
+        ephemeral: true,
+      });
+    }
+  },
+};
