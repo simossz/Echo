@@ -22,3 +22,9 @@ module.exports = {
     const kudosEmbed = embed({
       title: 'Kudos',
       description: `> ${message}`,
+      color: COLORS.gold,
+      author: {
+        name: anonymous ? 'Anonymous member' : `${interaction.user.tag} gives kudos`,
+        iconURL: anonymous ? undefined : interaction.user.displayAvatarURL(),
+      },
+      fields: [{ name: 'To', value: `<@${recipient.id}>`, inline: true }],
