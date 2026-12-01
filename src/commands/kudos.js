@@ -40,3 +40,9 @@ module.exports = {
           description: `Your appreciation for <@${recipient.id}> was posted${anonymous ? ' anonymously' : ''} in <#${target.id}>.`,
           color: COLORS.success,
         })],
+        ephemeral: true,
+      });
+    } catch (error) {
+      logger.error('Kudos posting failed:', error);
+      return interaction.reply({
+        embeds: [embed({ title: 'Could not send kudos', description: 'Check that Echo can write in the Kudos channel.', color: COLORS.error })],
