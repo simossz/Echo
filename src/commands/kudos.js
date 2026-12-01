@@ -28,3 +28,9 @@ module.exports = {
         iconURL: anonymous ? undefined : interaction.user.displayAvatarURL(),
       },
       fields: [{ name: 'To', value: `<@${recipient.id}>`, inline: true }],
+      footerText: `Sent via /kudos${anonymous ? ' · anonymous' : ''}`,
+    });
+
+    try {
+      const sent = await target.send({ embeds: [kudosEmbed] });
+      db.kudos.create(interaction.guildId, interaction.user.id, recipient.id, target.id, message, sent.id, anonymous);
