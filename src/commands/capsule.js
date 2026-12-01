@@ -37,3 +37,10 @@ module.exports = {
 
     try {
       const capsule = db.capsules.create(interaction.guildId, interaction.user.id, channel.id, message, deliverAt.getTime());
+      return interaction.reply({
+        embeds: [embed({
+          title: 'Capsule sealed',
+          description: `Echo will reopen it in <#${channel.id}> ${discordTimestamp(deliverAt)} (${formatDuration(deliverAt.getTime() - Date.now())}).`,
+          color: COLORS.success,
+          footerText: `Capsule #${capsule.id}`,
+        })],
