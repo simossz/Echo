@@ -34,3 +34,9 @@ module.exports = {
     try {
       const sent = await target.send({ embeds: [kudosEmbed] });
       db.kudos.create(interaction.guildId, interaction.user.id, recipient.id, target.id, message, sent.id, anonymous);
+      return interaction.reply({
+        embeds: [embed({
+          title: 'Kudos delivered',
+          description: `Your appreciation for <@${recipient.id}> was posted${anonymous ? ' anonymously' : ''} in <#${target.id}>.`,
+          color: COLORS.success,
+        })],
