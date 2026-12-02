@@ -12,3 +12,7 @@ module.exports = {
     .setDefaultMemberPermissions(0n),
 
   async execute(interaction) {
+    if (!isAdmin(interaction.member)) {
+      return interaction.reply({
+        embeds: [embed({
+          title: 'Admin only',
