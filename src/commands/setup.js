@@ -26,3 +26,5 @@ module.exports = {
     const { db } = interaction.client.services;
     const settings = db.guilds.ensure(interaction.guildId);
     return interaction.reply({ ...buildPanel(settings), ephemeral: true });
+  },
+};
