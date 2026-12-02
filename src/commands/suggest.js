@@ -26,3 +26,9 @@ module.exports = {
 
       const message = await target.send({
         embeds: [embed({
+          title: 'Suggestion',
+          description: `> ${text}`,
+          color: COLORS.primary,
+          author: {
+            name: anonymous ? 'Anonymous member' : `${interaction.user.tag} suggests`,
+            iconURL: anonymous ? undefined : interaction.user.displayAvatarURL(),
