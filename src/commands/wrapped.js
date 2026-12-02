@@ -42,3 +42,11 @@ module.exports = {
     const highlights = db.hallOfFame.top(guildId, since, 3)
       .map((row) => `• ${row.reaction_count} ⭐ — ${(row.content || '').replace(/\s+/g, ' ').slice(0, 90)}`)
       .join('\n') || 'No Hall of Fame entries in this period.';
+
+    const wrapped = embed({
+      title: `Echo Wrapped · ${period === 'year' ? 'This year' : 'Last 30 days'}`,
+      description: `Here is what this community created together over the last **${days} days**.`,
+      color: COLORS.purple,
+      fields: [
+        { name: '💬 Messages', value: String(messages), inline: true },
+        { name: '🏆 Kudos sent', value: String(kudos), inline: true },
