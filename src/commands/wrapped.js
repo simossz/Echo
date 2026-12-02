@@ -34,3 +34,11 @@ module.exports = {
     const channels = db.activity.topChannels(guildId, since, 5)
       .map((row, index) => `${index + 1}. <#${row.channel_id}> — ${row.total} messages`)
       .join('\n') || 'No activity recorded yet.';
+
+    const authors = db.activity.topAuthors(guildId, since, 5)
+      .map((row, index) => `${index + 1}. <@${row.user_id}> — ${row.total} messages`)
+      .join('\n') || 'No activity recorded yet.';
+
+    const highlights = db.hallOfFame.top(guildId, since, 3)
+      .map((row) => `• ${row.reaction_count} ⭐ — ${(row.content || '').replace(/\s+/g, ' ').slice(0, 90)}`)
+      .join('\n') || 'No Hall of Fame entries in this period.';
