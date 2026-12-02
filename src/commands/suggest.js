@@ -46,3 +46,10 @@ module.exports = {
           title: 'Suggestion posted',
           description: `Your idea is live in <#${target.id}>. The community can now vote on it.`,
           color: COLORS.success,
+        })],
+        ephemeral: true,
+      });
+    } catch (error) {
+      logger.error('Suggestion posting failed:', error);
+      return interaction.reply({
+        embeds: [embed({ title: 'Could not post suggestion', description: 'Check that Echo can write in the Suggestions channel.', color: COLORS.error })],
