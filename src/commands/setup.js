@@ -19,3 +19,6 @@ module.exports = {
           description: 'Only server administrators can change Echo settings.',
           color: COLORS.error,
         })],
+        ephemeral: true,
+      });
+    }
