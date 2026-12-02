@@ -12,3 +12,10 @@ module.exports = {
 
   async execute(interaction) {
     const { db, logger } = interaction.client.services;
+    const text = interaction.options.getString('idea');
+    const anonymous = interaction.options.getBoolean('anonymous') || false;
+    const settings = db.guilds.ensure(interaction.guildId);
+    const target = interaction.guild.channels.cache.get(settings.suggestions_channel_id) || interaction.channel;
+
+    try {
+      const suggestion = db.suggestions.create(interaction.guildId, interaction.user.id, target.id, text, null, anonymous);
