@@ -16,3 +16,6 @@ module.exports = {
       return interaction.reply({
         embeds: [embed({
           title: 'Admin only',
+          description: 'Only server administrators can change Echo settings.',
+          color: COLORS.error,
+        })],
