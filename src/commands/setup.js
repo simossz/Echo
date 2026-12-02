@@ -9,3 +9,6 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName('setup')
     .setDescription('Configure Echo for this server (administrators only)')
+    .setDefaultMemberPermissions(0n),
+
+  async execute(interaction) {
