@@ -20,3 +20,11 @@ module.exports = {
   async execute(interaction) {
     const { db } = interaction.client.services;
     const period = interaction.options.getString('period');
+    const isPublic = interaction.options.getBoolean('public') || false;
+    const days = period === 'year' ? 365 : 30;
+    const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    const guildId = interaction.guildId;
+
+    const messages = db.activity.total(guildId, since);
+    const kudos = db.kudos.totals(guildId, since);
+    const hof = db.hallOfFame.count(guildId, since);
