@@ -19,3 +19,10 @@ module.exports = {
 
     try {
       const suggestion = db.suggestions.create(interaction.guildId, interaction.user.id, target.id, text, null, anonymous);
+      const row = new ActionRowBuilder().addComponents(
+        new ButtonBuilder().setCustomId(`suggest:up:${suggestion.id}`).setLabel('👍').setStyle(ButtonStyle.Secondary),
+        new ButtonBuilder().setCustomId(`suggest:down:${suggestion.id}`).setLabel('👎').setStyle(ButtonStyle.Secondary),
+      );
+
+      const message = await target.send({
+        embeds: [embed({
