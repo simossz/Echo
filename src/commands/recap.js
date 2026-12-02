@@ -35,3 +35,9 @@ module.exports = {
       await interaction.editReply({
         embeds: [embed({
           title: 'What did I miss?',
+          description: summary,
+          color: COLORS.primary,
+          footerText: `Echo recap · last ${messages.length} messages`,
+        })],
+      });
+    } catch (error) {
