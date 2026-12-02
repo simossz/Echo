@@ -4,3 +4,8 @@ const { SlashCommandBuilder } = require('discord.js');
 const { embed, COLORS } = require('../utils/embeds');
 const { isAdmin } = require('../utils/permissions');
 const { buildPanel } = require('../components/setup');
+
+module.exports = {
+  data: new SlashCommandBuilder()
+    .setName('setup')
+    .setDescription('Configure Echo for this server (administrators only)')
