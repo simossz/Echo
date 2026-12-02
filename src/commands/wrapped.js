@@ -28,3 +28,9 @@ module.exports = {
     const messages = db.activity.total(guildId, since);
     const kudos = db.kudos.totals(guildId, since);
     const hof = db.hallOfFame.count(guildId, since);
+    const suggestions = db.suggestions.count(guildId, since);
+    const birthdays = db.birthdays.count(guildId);
+
+    const channels = db.activity.topChannels(guildId, since, 5)
+      .map((row, index) => `${index + 1}. <#${row.channel_id}> — ${row.total} messages`)
+      .join('\n') || 'No activity recorded yet.';
