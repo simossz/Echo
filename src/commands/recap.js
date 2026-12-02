@@ -29,3 +29,9 @@ module.exports = {
           author: message.member?.displayName || message.author.username,
           content: message.content,
           reactions: message.reactions.cache.reduce((total, reaction) => total + reaction.count, 0),
+        }));
+
+      const summary = await ai.summarize(messages);
+      await interaction.editReply({
+        embeds: [embed({
+          title: 'What did I miss?',
