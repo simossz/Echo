@@ -53,3 +53,8 @@ module.exports = {
       logger.error('Suggestion posting failed:', error);
       return interaction.reply({
         embeds: [embed({ title: 'Could not post suggestion', description: 'Check that Echo can write in the Suggestions channel.', color: COLORS.error })],
+        ephemeral: true,
+      });
+    }
+  },
+};
