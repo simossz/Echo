@@ -50,3 +50,10 @@ module.exports = {
       fields: [
         { name: '💬 Messages', value: String(messages), inline: true },
         { name: '🏆 Kudos sent', value: String(kudos), inline: true },
+        { name: '⭐ Hall of Fame', value: String(hof), inline: true },
+        { name: '💡 Suggestions', value: String(suggestions), inline: true },
+        { name: '🎂 Birthdays tracked', value: String(birthdays), inline: true },
+        { name: '📢 Top channels', value: channels },
+        { name: '✍️ Most active members', value: authors },
+        { name: '✨ Hall of Fame highlights', value: highlights },
+      ],
