@@ -38,3 +38,11 @@ module.exports = {
         })],
         components: [row],
       });
+
+      db.raw.prepare('UPDATE suggestions SET message_id = ? WHERE id = ?').run(message.id, suggestion.id);
+
+      return interaction.reply({
+        embeds: [embed({
+          title: 'Suggestion posted',
+          description: `Your idea is live in <#${target.id}>. The community can now vote on it.`,
+          color: COLORS.success,
