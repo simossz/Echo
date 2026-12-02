@@ -23,3 +23,9 @@ module.exports = {
     try {
       const fetched = await interaction.channel.messages.fetch({ limit: Math.min(limit, 100) });
       const messages = fetched
+        .filter((message) => !message.author.bot && message.content?.trim())
+        .reverse()
+        .map((message) => ({
+          author: message.member?.displayName || message.author.username,
+          content: message.content,
+          reactions: message.reactions.cache.reduce((total, reaction) => total + reaction.count, 0),
