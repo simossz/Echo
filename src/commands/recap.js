@@ -41,3 +41,9 @@ module.exports = {
         })],
       });
     } catch (error) {
+      logger.error('Recap failed:', error);
+      await interaction.editReply({
+        embeds: [embed({
+          title: 'Recap unavailable',
+          description: 'I could not read this channel right now. Please try again in a moment.',
+          color: COLORS.error,
