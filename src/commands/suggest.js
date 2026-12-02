@@ -32,3 +32,9 @@ module.exports = {
           author: {
             name: anonymous ? 'Anonymous member' : `${interaction.user.tag} suggests`,
             iconURL: anonymous ? undefined : interaction.user.displayAvatarURL(),
+          },
+          fields: [{ name: 'Votes', value: '👍 0 · 👎 0', inline: true }],
+          footerText: `Suggestion #${suggestion.id}`,
+        })],
+        components: [row],
+      });
