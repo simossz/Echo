@@ -46,3 +46,8 @@ module.exports = {
       logger.error('Kudos posting failed:', error);
       return interaction.reply({
         embeds: [embed({ title: 'Could not send kudos', description: 'Check that Echo can write in the Kudos channel.', color: COLORS.error })],
+        ephemeral: true,
+      });
+    }
+  },
+};
