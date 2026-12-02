@@ -11,3 +11,9 @@ module.exports = {
       .setName('limit')
       .setDescription('How many recent messages to read (default: configured, max 100)')
       .setMinValue(5)
+      .setMaxValue(100)),
+
+  async execute(interaction) {
+    const { db, ai, config, logger } = interaction.client.services;
+    const settings = db.guilds.ensure(interaction.guildId);
+    const limit = interaction.options.getInteger('limit') || settings.recap_limit || config.defaults.recapLimit;
