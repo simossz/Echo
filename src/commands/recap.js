@@ -17,3 +17,9 @@ module.exports = {
     const { db, ai, config, logger } = interaction.client.services;
     const settings = db.guilds.ensure(interaction.guildId);
     const limit = interaction.options.getInteger('limit') || settings.recap_limit || config.defaults.recapLimit;
+
+    await interaction.deferReply({ ephemeral: true });
+
+    try {
+      const fetched = await interaction.channel.messages.fetch({ limit: Math.min(limit, 100) });
+      const messages = fetched
