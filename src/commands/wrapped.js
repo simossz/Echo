@@ -57,3 +57,9 @@ module.exports = {
         { name: '✍️ Most active members', value: authors },
         { name: '✨ Hall of Fame highlights', value: highlights },
       ],
+      footerText: `Echo Wrapped · ${interaction.guild.name}`,
+    });
+
+    return interaction.reply({ embeds: [wrapped], ephemeral: !isPublic });
+  },
+};
