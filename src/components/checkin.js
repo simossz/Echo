@@ -25,3 +25,9 @@ async function handle(interaction) {
         ephemeral: true,
       });
     }
+
+    if (customId === 'checkin:results') {
+      const rows = db.checkins.week(interaction.guildId, week);
+      return interaction.reply({ embeds: [buildResults(interaction.guild.name, rows)], ephemeral: true });
+    }
+  } catch (error) {
