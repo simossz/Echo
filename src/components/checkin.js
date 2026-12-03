@@ -31,3 +31,8 @@ async function handle(interaction) {
       return interaction.reply({ embeds: [buildResults(interaction.guild.name, rows)], ephemeral: true });
     }
   } catch (error) {
+    logger.error('Check-in component failed:', error);
+    const payload = { content: 'I could not record that vote. Please try again.', ephemeral: true };
+    if (interaction.deferred || interaction.replied) return interaction.editReply(payload);
+    return interaction.reply(payload);
+  }
