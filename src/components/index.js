@@ -7,3 +7,4 @@ async function routeComponent(interaction) {
   const handler = handlers.find((candidate) => interaction.customId.startsWith(candidate.prefix));
   if (!handler) return;
   await handler.handle(interaction);
+}
