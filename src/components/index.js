@@ -6,3 +6,4 @@ async function routeComponent(interaction) {
     .sort((a, b) => b.prefix.length - a.prefix.length);
   const handler = handlers.find((candidate) => interaction.customId.startsWith(candidate.prefix));
   if (!handler) return;
+  await handler.handle(interaction);
