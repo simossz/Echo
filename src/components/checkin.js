@@ -12,3 +12,8 @@ async function handle(interaction) {
   try {
     if (customId.startsWith('checkin:vote:')) {
       const key = customId.split(':')[2];
+      if (db.checkins.hasVoted(interaction.guildId, week, interaction.user.id, key)) {
+        return interaction.reply({
+          embeds: [embed({ title: 'Already voted', description: 'You have already picked an option this week. Thanks for checking in!', color: COLORS.warning })],
+          ephemeral: true,
+        });
