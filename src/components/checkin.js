@@ -36,3 +36,6 @@ async function handle(interaction) {
     if (interaction.deferred || interaction.replied) return interaction.editReply(payload);
     return interaction.reply(payload);
   }
+}
+
+module.exports = { prefix: 'checkin:', handle };
