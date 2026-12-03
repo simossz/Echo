@@ -22,3 +22,6 @@ async function handle(interaction) {
       db.checkins.vote(interaction.guildId, week, key);
       return interaction.reply({
         embeds: [embed({ title: 'Vote recorded', description: 'Your answer was added anonymously. Use **Show results** to see the current summary.', color: COLORS.success })],
+        ephemeral: true,
+      });
+    }
