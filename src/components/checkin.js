@@ -17,3 +17,8 @@ async function handle(interaction) {
           embeds: [embed({ title: 'Already voted', description: 'You have already picked an option this week. Thanks for checking in!', color: COLORS.warning })],
           ephemeral: true,
         });
+      }
+      db.checkins.recordVote(interaction.guildId, week, interaction.user.id, key);
+      db.checkins.vote(interaction.guildId, week, key);
+      return interaction.reply({
+        embeds: [embed({ title: 'Vote recorded', description: 'Your answer was added anonymously. Use **Show results** to see the current summary.', color: COLORS.success })],
