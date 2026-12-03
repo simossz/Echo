@@ -8,3 +8,5 @@ async function routeComponent(interaction) {
   if (!handler) return;
   await handler.handle(interaction);
 }
+
+module.exports = { routeComponent };
