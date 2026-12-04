@@ -43,3 +43,24 @@ const DAY_KEY = ['checkin_day', 'Check-in Day of Week'];
 const ALL_LABELS = Object.fromEntries([...CHANNEL_KEYS, ...NUMBER_KEYS, ...TEXT_KEYS, ...CLOCK_KEYS, DAY_KEY]);
 
 function channelName(settings, key) {
+  const id = settings[key];
+  return id ? `<#${id}>` : 'Not set';
+}
+
+/** Build the main settings panel (embed + select menu row). */
+function buildPanel(settings) {
+  const menu = new StringSelectMenuBuilder()
+    .setCustomId('setup:menu')
+    .setPlaceholder('Choose what to configure…')
+    .addOptions(
+      ...CHANNEL_KEYS.map(([key, label]) => new StringSelectMenuOptionBuilder()
+        .setLabel(label).setDescription(`Current: ${settings[key] ? 'configured' : 'not set'}`).setValue(`channel:${key}`)),
+      ...NUMBER_KEYS.map(([key, label]) => new StringSelectMenuOptionBuilder()
+        .setLabel(label).setDescription(`Current: ${settings[key]}`).setValue(`number:${key}`)),
+      ...TEXT_KEYS.map(([key, label]) => new StringSelectMenuOptionBuilder()
+        .setLabel(label).setDescription('Edit this value').setValue(`text:${key}`)),
+      ...CLOCK_KEYS.map(([key, label]) => new StringSelectMenuOptionBuilder()
+        .setLabel(label).setDescription(`Current: ${settings[key]}`).setValue(`clock:${key}`)),
+      new StringSelectMenuOptionBuilder().setLabel('Check-in Day of Week').setDescription(`Current: ${settings.checkin_day}`).setValue('day:checkin_day'),
+      new StringSelectMenuOptionBuilder().setLabel('Finish setup').setDescription('Save and close this panel').setValue('finish'),
+    );
