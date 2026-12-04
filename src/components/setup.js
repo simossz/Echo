@@ -64,3 +64,27 @@ function buildPanel(settings) {
       new StringSelectMenuOptionBuilder().setLabel('Check-in Day of Week').setDescription(`Current: ${settings.checkin_day}`).setValue('day:checkin_day'),
       new StringSelectMenuOptionBuilder().setLabel('Finish setup').setDescription('Save and close this panel').setValue('finish'),
     );
+
+  const summary = [
+    `**Welcome** ${channelName(settings, 'welcome_channel_id')}`,
+    `**Kudos** ${channelName(settings, 'kudos_channel_id')}`,
+    `**Hall of Fame** ${channelName(settings, 'hof_channel_id')} (${settings.hof_emoji} × ${settings.hof_threshold})`,
+    `**Daily History** ${channelName(settings, 'history_channel_id')}`,
+    `**Check-in** ${channelName(settings, 'checkin_channel_id')} · ${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][settings.checkin_day]} ${settings.checkin_time}`,
+    `**Suggestions** ${channelName(settings, 'suggestions_channel_id')}`,
+    `**On This Day** ${settings.onthisday_time} · **Birthdays** ${settings.birthday_time} · **Recap** ${settings.recap_limit} msgs`,
+    '',
+    `Status: ${settings.setup_complete ? '✅ Setup complete' : '🟡 In progress'}`,
+  ].join('\n');
+
+  return {
+    embeds: [embed({
+      title: 'Echo Setup',
+      description: 'Pick a setting below to configure it for this server. All changes are saved immediately and can be changed later.',
+      color: COLORS.primary,
+      fields: [{ name: 'Current configuration', value: summary }],
+      footerText: 'Echo setup · changes are saved per server',
+    })],
+    components: [new ActionRowBuilder().addComponents(menu)],
+  };
+}
