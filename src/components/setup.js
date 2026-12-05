@@ -88,3 +88,25 @@ function buildPanel(settings) {
     components: [new ActionRowBuilder().addComponents(menu)],
   };
 }
+
+function showModal(interaction, key, type) {
+  const input = new TextInputBuilder()
+    .setCustomId('value')
+    .setLabel(ALL_LABELS[key] || key)
+    .setStyle(TextInputStyle.Short)
+    .setRequired(true);
+
+  if (type === 'number' && key === 'hof_threshold') {
+    input.setPlaceholder('e.g. 10 (minimum 2)').setValue(String(interaction.client.services.db.guilds.get(interaction.guildId)?.hof_threshold ?? 10));
+  } else if (type === 'number') {
+    input.setPlaceholder('e.g. 50 (5–100)').setValue(String(interaction.client.services.db.guilds.get(interaction.guildId)?.recap_limit ?? 50));
+  } else if (type === 'day') {
+    input.setPlaceholder('0 = Sunday … 6 = Saturday').setValue(String(interaction.client.services.db.guilds.get(interaction.guildId)?.checkin_day ?? 1));
+  } else if (type === 'clock') {
+    input.setPlaceholder('HH:MM, e.g. 09:00').setValue(interaction.client.services.db.guilds.get(interaction.guildId)?.[key] || '09:00');
+  } else {
+    input.setPlaceholder(key === 'hof_emoji' ? 'e.g. ⭐' : 'Type your question').setValue(interaction.client.services.db.guilds.get(interaction.guildId)?.[key] || '');
+  }
+
+  const modal = new ModalBuilder()
+    .setCustomId(`setup:modal:${key}`)
