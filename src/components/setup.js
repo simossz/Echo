@@ -177,3 +177,24 @@ async function handle(interaction) {
         }
         patch = { checkin_day: parsed };
       } else if (['onthisday_time', 'checkin_time', 'birthday_time'].includes(key)) {
+        if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) {
+          return interaction.reply({ content: 'Use the 24-hour format HH:MM, for example 09:00.', ephemeral: true });
+        }
+        patch = { [key]: value };
+      } else {
+        if (!value) return interaction.reply({ content: 'The value cannot be empty.', ephemeral: true });
+        patch = { [key]: value.slice(0, 200) };
+      }
+
+      db.guilds.set(interaction.guildId, patch);
+      return interaction.update({ content: `Saved **${ALL_LABELS[key]}**.`, ...buildPanel(db.guilds.get(interaction.guildId)) });
+    }
+  } catch (error) {
+    logger.error('Setup component failed:', error);
+    const message = { content: 'Something went wrong while saving. Please run `/setup` again.', ephemeral: true, components: [], embeds: [] };
+    if (interaction.deferred || interaction.replied) return interaction.editReply(message);
+    return interaction.reply(message);
+  }
+}
+
+module.exports = { prefix: 'setup:', handle, buildPanel };
