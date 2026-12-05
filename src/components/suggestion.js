@@ -34,3 +34,9 @@ async function handle(interaction) {
         ...builder.toJSON().fields.map((field) => field.name === 'Votes'
           ? { name: 'Votes', value: `👍 ${updated.upvotes} · 👎 ${updated.downvotes}`, inline: true }
           : field),
+      );
+      await interaction.message.edit({ embeds: [builder] });
+    }
+
+    return interaction.reply({
+      embeds: [embed({ title: 'Vote recorded', description: `You voted **${kind === 'up' ? 'yes' : 'no'}**. Thanks for the input!`, color: COLORS.success })],
