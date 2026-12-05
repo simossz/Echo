@@ -46,3 +46,8 @@ async function handle(interaction) {
     logger.error('Suggestion vote failed:', error);
     const payload = { content: 'I could not record your vote. Please try again.', ephemeral: true };
     if (interaction.deferred || interaction.replied) return interaction.editReply(payload);
+    return interaction.reply(payload);
+  }
+}
+
+module.exports = { prefix: 'suggest:', handle };
