@@ -16,3 +16,9 @@ async function handle(interaction) {
     if (!suggestion) {
       return interaction.reply({ content: 'This suggestion no longer exists.', ephemeral: true });
     }
+
+    if (db.suggestions.voteOf(id, interaction.user.id)) {
+      return interaction.reply({
+        embeds: [embed({ title: 'Already voted', description: 'You have already voted on this suggestion.', color: COLORS.warning })],
+        ephemeral: true,
+      });
