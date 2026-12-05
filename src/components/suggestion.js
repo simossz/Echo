@@ -22,3 +22,9 @@ async function handle(interaction) {
         embeds: [embed({ title: 'Already voted', description: 'You have already voted on this suggestion.', color: COLORS.warning })],
         ephemeral: true,
       });
+    }
+
+    db.suggestions.recordVote(id, interaction.user.id, kind);
+    const updated = db.suggestions.vote(id, kind === 'up' ? 1 : -1);
+
+    const original = interaction.message.embeds[0];
