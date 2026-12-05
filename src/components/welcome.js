@@ -28,3 +28,12 @@ async function handle(interaction) {
             .setMinLength(3)
             .setMaxLength(600)
             .setRequired(true),
+        ));
+      return interaction.showModal(modal);
+    }
+
+    if (customId.startsWith('welcome:modal:')) {
+      // This interaction happens in DMs, so the guild is taken from the customId.
+      const guildId = customId.split(':')[2];
+      const guild = client.guilds.cache.get(guildId);
+      const answer = interaction.fields.getTextInputValue('answer').trim();
