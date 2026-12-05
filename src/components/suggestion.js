@@ -10,3 +10,9 @@ async function handle(interaction) {
 
   const kind = match[1];
   const id = Number(match[2]);
+
+  try {
+    const suggestion = db.suggestions.get(id);
+    if (!suggestion) {
+      return interaction.reply({ content: 'This suggestion no longer exists.', ephemeral: true });
+    }
