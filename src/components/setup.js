@@ -155,3 +155,25 @@ async function handle(interaction) {
 
     if (customId.startsWith('setup:modal:')) {
       const key = customId.split(':')[2];
+      const value = interaction.fields.getTextInputValue('value').trim();
+      let patch;
+
+      if (key === 'hof_threshold') {
+        const parsed = Number.parseInt(value, 10);
+        if (!Number.isFinite(parsed) || parsed < 2 || parsed > 50) {
+          return interaction.reply({ content: 'Please enter a number between 2 and 50 (never 1).', ephemeral: true });
+        }
+        patch = { hof_threshold: parsed };
+      } else if (key === 'recap_limit') {
+        const parsed = Number.parseInt(value, 10);
+        if (!Number.isFinite(parsed) || parsed < 5 || parsed > 100) {
+          return interaction.reply({ content: 'Please enter a number between 5 and 100.', ephemeral: true });
+        }
+        patch = { recap_limit: parsed };
+      } else if (key === 'checkin_day') {
+        const parsed = Number.parseInt(value, 10);
+        if (!Number.isFinite(parsed) || parsed < 0 || parsed > 6) {
+          return interaction.reply({ content: 'Please enter a day from 0 (Sunday) to 6 (Saturday).', ephemeral: true });
+        }
+        patch = { checkin_day: parsed };
+      } else if (['onthisday_time', 'checkin_time', 'birthday_time'].includes(key)) {
