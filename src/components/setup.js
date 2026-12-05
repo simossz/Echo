@@ -132,3 +132,26 @@ async function handle(interaction) {
           components: [],
         });
       }
+      if (type === 'channel') {
+        const selector = new ChannelSelectMenuBuilder()
+          .setCustomId(`setup:channel:${key}`)
+          .setPlaceholder('Select a text channel…')
+          .addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement);
+        return interaction.update({
+          content: `Select the channel for **${ALL_LABELS[key]}**.`,
+          embeds: [],
+          components: [new ActionRowBuilder().addComponents(selector)],
+        });
+      }
+      return showModal(interaction, key, type);
+    }
+
+    if (customId.startsWith('setup:channel:')) {
+      const key = customId.split(':')[2];
+      const channelId = interaction.values[0];
+      db.guilds.set(interaction.guildId, { [key]: channelId });
+      return interaction.update({ content: `Saved ${ALL_LABELS[key]}.`, ...buildPanel(db.guilds.get(interaction.guildId)) });
+    }
+
+    if (customId.startsWith('setup:modal:')) {
+      const key = customId.split(':')[2];
