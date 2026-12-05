@@ -110,3 +110,25 @@ function showModal(interaction, key, type) {
 
   const modal = new ModalBuilder()
     .setCustomId(`setup:modal:${key}`)
+    .setTitle(ALL_LABELS[key] || 'Edit value')
+    .addComponents(new ActionRowBuilder().addComponents(input));
+
+  return interaction.showModal(modal);
+}
+
+async function handle(interaction) {
+  const { db, logger } = interaction.client.services;
+  const customId = interaction.customId;
+
+  try {
+    if (customId === 'setup:menu') {
+      const [type, key] = interaction.values[0].split(':');
+      if (type === 'finish') {
+        db.guilds.set(interaction.guildId, { setup_complete: 1 });
+        const settings = db.guilds.get(interaction.guildId);
+        return interaction.update({
+          content: '✅ Setup complete. Echo is ready.',
+          ...buildPanel(settings),
+          components: [],
+        });
+      }
