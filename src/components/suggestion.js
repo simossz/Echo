@@ -40,3 +40,9 @@ async function handle(interaction) {
 
     return interaction.reply({
       embeds: [embed({ title: 'Vote recorded', description: `You voted **${kind === 'up' ? 'yes' : 'no'}**. Thanks for the input!`, color: COLORS.success })],
+      ephemeral: true,
+    });
+  } catch (error) {
+    logger.error('Suggestion vote failed:', error);
+    const payload = { content: 'I could not record your vote. Please try again.', ephemeral: true };
+    if (interaction.deferred || interaction.replied) return interaction.editReply(payload);
