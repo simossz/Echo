@@ -28,3 +28,9 @@ async function handle(interaction) {
     const updated = db.suggestions.vote(id, kind === 'up' ? 1 : -1);
 
     const original = interaction.message.embeds[0];
+    if (original) {
+      const builder = EmbedBuilder.from(original);
+      builder.setFields(
+        ...builder.toJSON().fields.map((field) => field.name === 'Votes'
+          ? { name: 'Votes', value: `👍 ${updated.upvotes} · 👎 ${updated.downvotes}`, inline: true }
+          : field),
