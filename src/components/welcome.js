@@ -78,3 +78,11 @@ async function handle(interaction) {
       });
     }
   } catch (error) {
+    logger.error('Welcome component failed:', error);
+    const payload = { content: 'I could not share your introduction. Please try again.', ephemeral: true };
+    if (interaction.deferred || interaction.replied) return interaction.editReply(payload);
+    return interaction.reply(payload);
+  }
+}
+
+module.exports = { prefix: 'welcome:', handle };
