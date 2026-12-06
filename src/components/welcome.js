@@ -58,3 +58,12 @@ async function handle(interaction) {
         embeds: [embed({
           title: 'A new voice joins Echo',
           description: `> ${answer}`,
+          color: COLORS.success,
+          author: {
+            name: `${interaction.user.tag} says hello`,
+            iconURL: interaction.user.displayAvatarURL(),
+          },
+          fields: [{ name: 'Welcome them', value: `Give <@${interaction.user.id}> a warm welcome!`, inline: false }],
+          footerText: 'Bounced from the interactive welcome',
+        })],
+      });
