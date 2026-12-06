@@ -22,3 +22,9 @@ module.exports = {
             color: COLORS.error,
           })],
           ephemeral: true,
+        };
+        if (interaction.deferred || interaction.replied) await interaction.editReply(payload);
+        else await interaction.reply(payload);
+      }
+      return;
+    }
