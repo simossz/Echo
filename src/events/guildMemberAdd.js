@@ -17,3 +17,7 @@ module.exports = {
     const settings = db.guilds.get(member.guild.id);
     const row = new ActionRowBuilder().addComponents(
       new ButtonBuilder()
+        .setCustomId(`welcome:start:${member.guild.id}`)
+        .setLabel('Introduce yourself')
+        .setStyle(ButtonStyle.Primary),
+    );
