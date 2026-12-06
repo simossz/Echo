@@ -35,3 +35,6 @@ module.exports = {
     } catch {
       // DMs may be disabled. That is fine — the automatic greeting still works.
       logger.debug(`Could not DM new member ${member.id}`);
+    }
+  },
+};
