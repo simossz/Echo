@@ -21,3 +21,8 @@ module.exports = {
         .setLabel('Introduce yourself')
         .setStyle(ButtonStyle.Primary),
     );
+
+    try {
+      await member.send({
+        embeds: [embed({
+          title: `Welcome to ${member.guild.name}!`,
