@@ -16,3 +16,9 @@ module.exports = {
       } catch (error) {
         logger.error(`Command /${interaction.commandName} failed:`, error);
         const payload = {
+          embeds: [embed({
+            title: 'Something went wrong',
+            description: 'Echo could not complete that command. Please try again in a moment.',
+            color: COLORS.error,
+          })],
+          ephemeral: true,
