@@ -37,3 +37,14 @@ async function handle(interaction) {
       const guildId = customId.split(':')[2];
       const guild = client.guilds.cache.get(guildId);
       const answer = interaction.fields.getTextInputValue('answer').trim();
+
+      if (!guild) {
+        return interaction.reply({
+          content: 'I can no longer find that server. Please contact a moderator.',
+          ephemeral: true,
+        });
+      }
+
+      const settings = db.guilds.ensure(guildId);
+      const channel = guild.channels.cache.get(settings.welcome_channel_id);
+      if (!channel) {
