@@ -67,3 +67,14 @@ async function handle(interaction) {
           footerText: 'Bounced from the interactive welcome',
         })],
       });
+
+      return interaction.reply({
+        embeds: [embed({
+          title: 'Thanks for introducing yourself!',
+          description: `Your answer is now live in **${channel.name}**. Welcome aboard.`,
+          color: COLORS.success,
+        })],
+        ephemeral: true,
+      });
+    }
+  } catch (error) {
