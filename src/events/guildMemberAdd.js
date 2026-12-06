@@ -12,3 +12,8 @@ module.exports = {
       member.guild.id,
       member.id,
       (member.joinedAt || new Date()).toISOString(),
+    );
+
+    const settings = db.guilds.get(member.guild.id);
+    const row = new ActionRowBuilder().addComponents(
+      new ButtonBuilder()
