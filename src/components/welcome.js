@@ -48,3 +48,13 @@ async function handle(interaction) {
       const settings = db.guilds.ensure(guildId);
       const channel = guild.channels.cache.get(settings.welcome_channel_id);
       if (!channel) {
+        return interaction.reply({
+          content: 'This server has not configured a welcome channel yet. Ask an administrator to run `/setup`.',
+          ephemeral: true,
+        });
+      }
+
+      await channel.send({
+        embeds: [embed({
+          title: 'A new voice joins Echo',
+          description: `> ${answer}`,
