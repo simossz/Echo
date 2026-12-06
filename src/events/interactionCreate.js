@@ -10,3 +10,9 @@ module.exports = {
 
     if (interaction.isChatInputCommand()) {
       const command = client.commands.get(interaction.commandName);
+      if (!command) return;
+      try {
+        await command.execute(interaction);
+      } catch (error) {
+        logger.error(`Command /${interaction.commandName} failed:`, error);
+        const payload = {
