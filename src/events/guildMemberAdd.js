@@ -26,3 +26,7 @@ module.exports = {
       await member.send({
         embeds: [embed({
           title: `Welcome to ${member.guild.name}!`,
+          description: `Glad to have you here. ${settings.welcome_question}\n\nTap the button below and Echo will bounce your answer into the welcome channel.`,
+          color: COLORS.primary,
+          footerText: 'Your answer is only posted if you press the button',
+        })],
