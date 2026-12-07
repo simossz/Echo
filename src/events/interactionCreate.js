@@ -40,3 +40,9 @@ module.exports = {
       } catch (error) {
         logger.error(`Component ${interaction.customId} failed:`, error);
         const payload = {
+          content: 'That interaction expired or could not be completed. Please try again.',
+          ephemeral: true,
+          components: [],
+        };
+        if (interaction.deferred || interaction.replied) await interaction.editReply(payload);
+        else await interaction.reply(payload);
