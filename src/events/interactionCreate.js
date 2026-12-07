@@ -28,3 +28,8 @@ module.exports = {
       }
       return;
     }
+
+    const isComponent = interaction.isButton()
+      || interaction.isStringSelectMenu()
+      || interaction.isChannelSelectMenu()
+      || interaction.isModalSubmit();
