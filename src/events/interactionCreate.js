@@ -46,3 +46,7 @@ module.exports = {
         };
         if (interaction.deferred || interaction.replied) await interaction.editReply(payload);
         else await interaction.reply(payload);
+      }
+    }
+  },
+};
