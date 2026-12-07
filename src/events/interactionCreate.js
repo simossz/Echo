@@ -33,3 +33,10 @@ module.exports = {
       || interaction.isStringSelectMenu()
       || interaction.isChannelSelectMenu()
       || interaction.isModalSubmit();
+
+    if (isComponent) {
+      try {
+        await routeComponent(interaction);
+      } catch (error) {
+        logger.error(`Component ${interaction.customId} failed:`, error);
+        const payload = {
