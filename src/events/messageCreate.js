@@ -7,3 +7,4 @@ module.exports = {
     const { db } = client.services;
     db.activity.record(message.guild.id, message.channel.id, message.author.id);
   },
+};
