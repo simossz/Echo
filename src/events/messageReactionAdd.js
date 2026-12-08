@@ -15,3 +15,11 @@ module.exports = {
     if (!message.guild) return;
 
     const { db, logger } = client.services;
+    const settings = db.guilds.ensure(message.guild.id);
+    if (reaction.emoji.name !== settings.hof_emoji) return;
+
+    const count = reaction.count;
+    if (count < settings.hof_threshold) return;
+    if (db.hallOfFame.getBySource(message.guild.id, message.id)) return;
+
+    let fullMessage = message;
