@@ -23,3 +23,11 @@ module.exports = {
     if (db.hallOfFame.getBySource(message.guild.id, message.id)) return;
 
     let fullMessage = message;
+    try {
+      if (fullMessage.partial) fullMessage = await fullMessage.fetch();
+    } catch (error) {
+      logger.debug('Could not fetch partial Hall of Fame message:', error.message);
+      return;
+    }
+
+    const content = fullMessage.content?.trim() || '(attachment or image)';
