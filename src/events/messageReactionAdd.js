@@ -55,3 +55,11 @@ module.exports = {
           title: 'Hall of Fame',
           description: `> ${content.slice(0, 1000)}`,
           color: COLORS.gold,
+          author: { name: fullMessage.author.tag, iconURL: fullMessage.author.displayAvatarURL() },
+          fields: [
+            { name: 'Reactions', value: `${settings.hof_emoji} ${count}`, inline: true },
+            { name: 'Original', value: `[Jump to message](${fullMessage.url})`, inline: true },
+          ],
+          footerText: 'Saved automatically by Echo',
+        })],
+      });
