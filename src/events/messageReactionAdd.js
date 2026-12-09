@@ -31,3 +31,11 @@ module.exports = {
     }
 
     const content = fullMessage.content?.trim() || '(attachment or image)';
+    const entry = db.hallOfFame.create(
+      message.guild.id,
+      message.id,
+      message.channel.id,
+      fullMessage.author.id,
+      content,
+      count,
+    );
