@@ -40,3 +40,9 @@ async function tick(client, date, settings, guild) {
       embeds: [embed({
         title: 'Today we celebrate',
         description: lines.join('\n'),
+        color: COLORS.gold,
+        footerText: 'Celebrations by Echo',
+      })],
+    });
+    logger.info(`Posted celebrations in guild ${guild.id}`);
+  } catch (error) {
