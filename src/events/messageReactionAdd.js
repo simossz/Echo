@@ -39,3 +39,11 @@ module.exports = {
       content,
       count,
     );
+    if (!entry) return; // Another reaction won the race.
+
+    const board = message.guild.channels.cache.get(settings.hof_channel_id);
+    if (!board) {
+      // Roll back so the message can be archived once a board channel exists.
+      db.hallOfFame.remove(entry.id);
+      logger.warn(`Hall of Fame channel is not configured for guild ${message.guild.id}`);
+      return;
