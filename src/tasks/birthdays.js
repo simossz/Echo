@@ -9,3 +9,10 @@ async function tick(client, date, settings, guild) {
   const { db, logger } = client.services;
   const key = `birthdays:${guild.id}:${localDayKey(date)}`;
   if (!db.taskState.claim(key, 'posted')) return;
+
+  const day = date.getDate();
+  const month = date.getMonth() + 1;
+  const year = date.getFullYear();
+  const birthdays = db.birthdays.onDate(guild.id, day, month);
+  const anniversaries = db.memberJoins.anniversariesOn(guild.id, day, month, year);
+  if (!birthdays.length && !anniversaries.length) return;
