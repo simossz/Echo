@@ -63,3 +63,10 @@ module.exports = {
           footerText: 'Saved automatically by Echo',
         })],
       });
+      db.hallOfFame.setBoardMessage(entry.id, sent.id);
+    } catch (error) {
+      db.hallOfFame.remove(entry.id);
+      logger.error('Could not post to Hall of Fame:', error);
+    }
+  },
+};
