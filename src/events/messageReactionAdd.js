@@ -47,3 +47,11 @@ module.exports = {
       db.hallOfFame.remove(entry.id);
       logger.warn(`Hall of Fame channel is not configured for guild ${message.guild.id}`);
       return;
+    }
+
+    try {
+      const sent = await board.send({
+        embeds: [embed({
+          title: 'Hall of Fame',
+          description: `> ${content.slice(0, 1000)}`,
+          color: COLORS.gold,
