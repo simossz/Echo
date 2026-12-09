@@ -11,3 +11,5 @@ module.exports = {
     client.user.setActivity('/recap · Echo remembers', { type: ActivityType.Playing });
 
     const guilds = client.guilds.cache.size;
+    logger.info(`Serving ${guilds} guild${guilds === 1 ? '' : 's'}`);
+    // Ensure a settings row exists for every guild seen at startup.
