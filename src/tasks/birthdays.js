@@ -22,3 +22,9 @@ async function tick(client, date, settings, guild) {
   if (!channel) {
     logger.warn(`Birthday channel missing for guild ${guild.id}`);
     return;
+  }
+
+  const lines = [
+    ...birthdays.map((entry) => {
+      const age = entry.year ? ` — turning ${year - entry.year}` : '';
+      return `🎂 Happy birthday, <@${entry.user_id}>${age}!`;
