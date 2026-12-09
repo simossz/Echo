@@ -34,3 +34,9 @@ async function tick(client, date, settings, guild) {
       return `🎉 <@${entry.user_id}> has been part of this community for ${years} year${years === 1 ? '' : 's'}!`;
     }),
   ];
+
+  try {
+    await channel.send({
+      embeds: [embed({
+        title: 'Today we celebrate',
+        description: lines.join('\n'),
