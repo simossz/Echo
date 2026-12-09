@@ -28,3 +28,9 @@ async function tick(client, date, settings, guild) {
     ...birthdays.map((entry) => {
       const age = entry.year ? ` — turning ${year - entry.year}` : '';
       return `🎂 Happy birthday, <@${entry.user_id}>${age}!`;
+    }),
+    ...anniversaries.map((entry) => {
+      const years = year - Number(entry.joined_at.slice(0, 4));
+      return `🎉 <@${entry.user_id}> has been part of this community for ${years} year${years === 1 ? '' : 's'}!`;
+    }),
+  ];
