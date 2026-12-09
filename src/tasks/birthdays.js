@@ -16,3 +16,9 @@ async function tick(client, date, settings, guild) {
   const birthdays = db.birthdays.onDate(guild.id, day, month);
   const anniversaries = db.memberJoins.anniversariesOn(guild.id, day, month, year);
   if (!birthdays.length && !anniversaries.length) return;
+
+  const channelId = settings.welcome_channel_id || settings.history_channel_id;
+  const channel = channelId && guild.channels.cache.get(channelId);
+  if (!channel) {
+    logger.warn(`Birthday channel missing for guild ${guild.id}`);
+    return;
