@@ -8,3 +8,7 @@ async function tick(client, date, settings, guild) {
 
   const { db, logger, wiki } = client.services;
   const key = `onthisday:${guild.id}:${localDayKey(date)}`;
+  if (!db.taskState.claim(key, 'posted')) return;
+
+  const channelId = settings.history_channel_id || settings.welcome_channel_id;
+  const channel = channelId && guild.channels.cache.get(channelId);
