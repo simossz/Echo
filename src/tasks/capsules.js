@@ -18,3 +18,7 @@ async function tick(client) {
         embeds: [embed({
           title: 'A time capsule was opened',
           description: `> ${capsule.message}`,
+          color: COLORS.purple,
+          fields: [{ name: 'Sealed by', value: `<@${capsule.user_id}>`, inline: true }],
+          footerText: `Echo capsule #${capsule.id} · ${new Date(capsule.deliver_at).toUTCString()}`,
+        })],
