@@ -6,3 +6,7 @@ async function tick(client) {
   const { db, logger } = client.services;
   const due = db.capsules.due(Date.now());
   if (!due.length) return;
+
+  for (const capsule of due) {
+    try {
+      const guild = client.guilds.cache.get(capsule.guild_id);
