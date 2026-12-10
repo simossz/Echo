@@ -21,3 +21,11 @@ function zonedDate(timeZone) {
   }).formatToParts(new Date());
   const get = (type) => Number(parts.find((part) => part.type === type).value);
   return new Date(get('year'), get('month') - 1, get('day'), get('hour'), get('minute'), get('second'));
+}
+
+function startScheduler(client) {
+  const { config, logger, db } = client.services;
+
+  // A single minute tick drives every automation. Each task has its own guard
+  // (time match + task_state claim), so settings can change at runtime without
+  // needing to recreate cron jobs.
