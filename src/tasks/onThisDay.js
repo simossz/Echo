@@ -12,3 +12,7 @@ async function tick(client, date, settings, guild) {
 
   const channelId = settings.history_channel_id || settings.welcome_channel_id;
   const channel = channelId && guild.channels.cache.get(channelId);
+  if (!channel) {
+    logger.warn(`On This Day channel missing for guild ${guild.id}`);
+    return;
+  }
