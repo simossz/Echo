@@ -29,3 +29,10 @@ function startScheduler(client) {
   // A single minute tick drives every automation. Each task has its own guard
   // (time match + task_state claim), so settings can change at runtime without
   // needing to recreate cron jobs.
+  cron.schedule('* * * * *', async () => {
+    const date = zonedDate(config.timezone);
+
+    for (const guild of client.guilds.cache.values()) {
+      const settings = db.guilds.ensure(guild.id);
+      for (const [name, task] of Object.entries({ onThisDay, birthdays, checkin })) {
+        try {
