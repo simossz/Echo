@@ -26,3 +26,7 @@ async function tick(client, date, settings, guild) {
     await channel.send({
       embeds: [embed({
         title: 'On This Day',
+        description,
+        color: COLORS.warning,
+        footerText: `${date.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })} · via Wikimedia`,
+      })],
