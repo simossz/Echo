@@ -36,3 +36,11 @@ function startScheduler(client) {
       const settings = db.guilds.ensure(guild.id);
       for (const [name, task] of Object.entries({ onThisDay, birthdays, checkin })) {
         try {
+          await task.tick(client, date, settings, guild);
+        } catch (error) {
+          logger.error(`Task ${name} failed in guild ${guild.id}:`, error);
+        }
+      }
+    }
+
+    try {
