@@ -30,3 +30,8 @@ async function tick(client, date, settings, guild) {
         color: COLORS.warning,
         footerText: `${date.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })} · via Wikimedia`,
       })],
+    });
+    logger.info(`Posted On This Day in guild ${guild.id}`);
+  } catch (error) {
+    logger.error(`On This Day post failed in guild ${guild.id}:`, error);
+  }
