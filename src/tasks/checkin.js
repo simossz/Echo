@@ -61,3 +61,12 @@ async function tick(client, date, settings, guild) {
   if (!channel) {
     logger.warn(`Check-in channel missing for guild ${guild.id}`);
     return;
+  }
+
+  db.checkins.ensureWeek(guild.id, week, OPTIONS);
+  const row = new ActionRowBuilder().addComponents(
+    ...buttons().components,
+    new ButtonBuilder().setCustomId('checkin:results').setLabel('Show results').setStyle(ButtonStyle.Primary),
+  );
+
+  try {
