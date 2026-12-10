@@ -30,3 +30,5 @@ async function tick(client) {
     }
   }
 }
+
+module.exports = { tick };
