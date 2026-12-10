@@ -16,3 +16,8 @@ async function tick(client, date, settings, guild) {
     logger.warn(`On This Day channel missing for guild ${guild.id}`);
     return;
   }
+
+  const event = await wiki.onThisDay(date.getDate(), date.getMonth() + 1);
+  const description = event
+    ? `**${event.year}** — ${event.text}${event.pages.length ? `\n\n*Source: ${event.pages.map((page) => page.title || page.description || 'Wikipedia').join(', ')}*` : ''}`
+    : 'Today\'s historical event is temporarily unavailable. Echo will try again tomorrow.';
