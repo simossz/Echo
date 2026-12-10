@@ -43,3 +43,12 @@ function buildResults(guildName, rows) {
   return embed({
     title: 'Echo Check-in Results',
     description: total ? body : 'No votes yet this week.',
+    color: COLORS.purple,
+    fields: [{ name: 'Total responses', value: String(total), inline: true }],
+    footerText: `${guildName} · anonymous aggregate`,
+  });
+}
+
+async function tick(client, date, settings, guild) {
+  if (date.getDay() !== settings.checkin_day) return;
+  if (!matchesClock(date, settings.checkin_time)) return;
