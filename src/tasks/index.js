@@ -51,3 +51,11 @@ function startScheduler(client) {
 
     // Keep activity data bounded: retain 400 days for yearly Wrapped.
     if (date.getHours() === 0 && date.getMinutes() === 0) {
+      const key = `activity:prune:${localDayKey(date)}`;
+      if (db.taskState.claim(key, 'done')) {
+        const cutoff = new Date(date);
+        cutoff.setDate(cutoff.getDate() - 400);
+        const removed = db.activity.prune(localDayKey(cutoff));
+        logger.info(`Pruned ${removed} old activity rows`);
+      }
+    }
