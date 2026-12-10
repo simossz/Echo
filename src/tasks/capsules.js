@@ -22,3 +22,7 @@ async function tick(client) {
           fields: [{ name: 'Sealed by', value: `<@${capsule.user_id}>`, inline: true }],
           footerText: `Echo capsule #${capsule.id} · ${new Date(capsule.deliver_at).toUTCString()}`,
         })],
+      });
+      db.capsules.markDelivered(capsule.id);
+      logger.info(`Delivered capsule #${capsule.id} in guild ${capsule.guild_id}`);
+    } catch (error) {
