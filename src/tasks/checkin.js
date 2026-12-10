@@ -70,3 +70,11 @@ async function tick(client, date, settings, guild) {
   );
 
   try {
+    await channel.send({ embeds: [buildQuestion(guild.name)], components: [row] });
+    logger.info(`Posted weekly check-in in guild ${guild.id}`);
+  } catch (error) {
+    logger.error(`Check-in post failed in guild ${guild.id}:`, error);
+  }
+}
+
+module.exports = { OPTIONS, tick, buildResults };
