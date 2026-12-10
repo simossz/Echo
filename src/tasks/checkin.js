@@ -34,3 +34,12 @@ function buildResults(guildName, rows) {
   const total = rows.reduce((sum, row) => sum + row.votes, 0);
   const body = rows.map((row) => {
     const option = OPTIONS.find((item) => item.key === row.option_key);
+    const pct = total ? Math.round((row.votes / total) * 100) : 0;
+    const filled = Math.round(pct / 10);
+    const bar = '█'.repeat(filled) + '░'.repeat(10 - filled);
+    return `${option?.emoji || '•'} **${option?.label || row.option_key}** — ${row.votes} (${pct}%)\n\`${bar}\``;
+  }).join('\n\n');
+
+  return embed({
+    title: 'Echo Check-in Results',
+    description: total ? body : 'No votes yet this week.',
