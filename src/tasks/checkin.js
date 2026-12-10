@@ -16,3 +16,12 @@ function buildQuestion(guildName) {
     title: 'Weekly Echo Check-in',
     description: 'How is the community feeling this week? Pick one button — your answer is anonymous and aggregated.',
     color: COLORS.primary,
+    fields: [{ name: 'Your week', value: 'One click, no spam. Results are shared when you ask for them.' }],
+    footerText: `${guildName} · weekly check-in`,
+  });
+}
+
+function buttons() {
+  return new ActionRowBuilder().addComponents(
+    ...OPTIONS.map((option) => new ButtonBuilder()
+      .setCustomId(`checkin:vote:${option.key}`)
