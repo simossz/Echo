@@ -10,3 +10,7 @@ async function tick(client) {
   for (const capsule of due) {
     try {
       const guild = client.guilds.cache.get(capsule.guild_id);
+      const channel = guild?.channels.cache.get(capsule.channel_id);
+      if (!guild || !channel) continue; // Leave it queued until the channel exists again.
+
+      await channel.send({
