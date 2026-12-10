@@ -44,3 +44,10 @@ function startScheduler(client) {
     }
 
     try {
+      await capsules.tick(client);
+    } catch (error) {
+      logger.error('Capsule task failed:', error);
+    }
+
+    // Keep activity data bounded: retain 400 days for yearly Wrapped.
+    if (date.getHours() === 0 && date.getMinutes() === 0) {
