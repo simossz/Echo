@@ -14,3 +14,7 @@ async function tick(client) {
       if (!guild || !channel) continue; // Leave it queued until the channel exists again.
 
       await channel.send({
+        content: `<@${capsule.user_id}>`,
+        embeds: [embed({
+          title: 'A time capsule was opened',
+          description: `> ${capsule.message}`,
