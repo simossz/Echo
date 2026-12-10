@@ -21,3 +21,8 @@ async function tick(client, date, settings, guild) {
   const description = event
     ? `**${event.year}** — ${event.text}${event.pages.length ? `\n\n*Source: ${event.pages.map((page) => page.title || page.description || 'Wikipedia').join(', ')}*` : ''}`
     : 'Today\'s historical event is temporarily unavailable. Echo will try again tomorrow.';
+
+  try {
+    await channel.send({
+      embeds: [embed({
+        title: 'On This Day',
