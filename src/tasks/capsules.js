@@ -26,3 +26,7 @@ async function tick(client) {
       db.capsules.markDelivered(capsule.id);
       logger.info(`Delivered capsule #${capsule.id} in guild ${capsule.guild_id}`);
     } catch (error) {
+      logger.error(`Capsule #${capsule.id} delivery failed:`, error);
+    }
+  }
+}
