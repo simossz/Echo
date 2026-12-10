@@ -35,3 +35,6 @@ async function tick(client, date, settings, guild) {
   } catch (error) {
     logger.error(`On This Day post failed in guild ${guild.id}:`, error);
   }
+}
+
+module.exports = { tick };
