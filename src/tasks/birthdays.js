@@ -46,3 +46,8 @@ async function tick(client, date, settings, guild) {
     });
     logger.info(`Posted celebrations in guild ${guild.id}`);
   } catch (error) {
+    logger.error(`Birthday post failed in guild ${guild.id}:`, error);
+  }
+}
+
+module.exports = { tick };
