@@ -7,3 +7,12 @@ const { matchesClock, weekStartKey } = require('../utils/time');
 const OPTIONS = [
   { key: 'great', label: 'Great', emoji: '✨' },
   { key: 'good', label: 'Good', emoji: '🙂' },
+  { key: 'okay', label: 'Okay', emoji: '😐' },
+  { key: 'rough', label: 'Rough', emoji: '🌧️' },
+];
+
+function buildQuestion(guildName) {
+  return embed({
+    title: 'Weekly Echo Check-in',
+    description: 'How is the community feeling this week? Pick one button — your answer is anonymous and aggregated.',
+    color: COLORS.primary,
