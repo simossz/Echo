@@ -25,3 +25,12 @@ function buttons() {
   return new ActionRowBuilder().addComponents(
     ...OPTIONS.map((option) => new ButtonBuilder()
       .setCustomId(`checkin:vote:${option.key}`)
+      .setLabel(`${option.emoji} ${option.label}`)
+      .setStyle(ButtonStyle.Secondary)),
+  );
+}
+
+function buildResults(guildName, rows) {
+  const total = rows.reduce((sum, row) => sum + row.votes, 0);
+  const body = rows.map((row) => {
+    const option = OPTIONS.find((item) => item.key === row.option_key);
