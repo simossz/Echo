@@ -52,3 +52,12 @@ function buildResults(guildName, rows) {
 async function tick(client, date, settings, guild) {
   if (date.getDay() !== settings.checkin_day) return;
   if (!matchesClock(date, settings.checkin_time)) return;
+
+  const { db, logger } = client.services;
+  const week = weekStartKey(date);
+  if (!db.taskState.claim(`checkin:${guild.id}:${week}`, 'posted')) return;
+
+  const channel = guild.channels.cache.get(settings.checkin_channel_id);
+  if (!channel) {
+    logger.warn(`Check-in channel missing for guild ${guild.id}`);
+    return;
