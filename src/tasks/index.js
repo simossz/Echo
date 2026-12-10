@@ -59,3 +59,9 @@ function startScheduler(client) {
         logger.info(`Pruned ${removed} old activity rows`);
       }
     }
+  });
+
+  logger.info(`Scheduler started (timezone: ${config.timezone})`);
+}
+
+module.exports = { startScheduler, zonedDate };
