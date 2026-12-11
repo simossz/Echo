@@ -11,3 +11,7 @@ const config = {
   token: process.env.DISCORD_TOKEN,
   clientId: process.env.CLIENT_ID,
   // When set, slash commands are registered only in this guild (instant updates).
+  guildId: process.env.GUILD_ID || null,
+  ownerId: process.env.OWNER_ID || null,
+
+  databasePath: process.env.DATABASE_PATH || './data/echo.db',
