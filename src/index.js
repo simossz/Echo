@@ -8,3 +8,13 @@ const {
   GatewayIntentBits,
   Partials,
 } = require('discord.js');
+
+const config = require('./config');
+const { createLogger } = require('./utils/logger');
+const { initDatabase } = require('./database');
+const { createStore } = require('./database/store');
+const { createAIService } = require('./utils/ai');
+const { createWikiService } = require('./services/wiki');
+const { startScheduler } = require('./tasks');
+
+const logger = createLogger(config);
