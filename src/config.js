@@ -32,3 +32,6 @@ const config = {
     birthdayTime: '09:00',
     welcomeQuestion: 'What made you join this community?',
   },
+};
+
+module.exports = config;
