@@ -24,3 +24,7 @@ const config = {
   // Sensible defaults applied to every new guild. Stored per guild in the DB.
   defaults: {
     hofThreshold: 10,
+    hofEmoji: '⭐',
+    recapLimit: 50,
+    onThisDayTime: '09:00',
+    checkinDay: 1, // Monday (0 = Sunday)
