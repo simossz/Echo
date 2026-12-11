@@ -28,3 +28,7 @@ const config = {
     recapLimit: 50,
     onThisDayTime: '09:00',
     checkinDay: 1, // Monday (0 = Sunday)
+    checkinTime: '15:00',
+    birthdayTime: '09:00',
+    welcomeQuestion: 'What made you join this community?',
+  },
