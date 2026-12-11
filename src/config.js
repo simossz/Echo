@@ -20,3 +20,7 @@ const config = {
 
   openaiApiKey: process.env.OPENAI_API_KEY || null,
   openaiModel: process.env.OPENAI_MODEL || 'gpt-4o-mini',
+
+  // Sensible defaults applied to every new guild. Stored per guild in the DB.
+  defaults: {
+    hofThreshold: 10,
