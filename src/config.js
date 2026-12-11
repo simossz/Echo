@@ -15,3 +15,8 @@ const config = {
   ownerId: process.env.OWNER_ID || null,
 
   databasePath: process.env.DATABASE_PATH || './data/echo.db',
+  timezone: process.env.TIMEZONE || 'UTC',
+  logLevel: (process.env.LOG_LEVEL || 'info').toLowerCase(),
+
+  openaiApiKey: process.env.OPENAI_API_KEY || null,
+  openaiModel: process.env.OPENAI_MODEL || 'gpt-4o-mini',
