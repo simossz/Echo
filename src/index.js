@@ -68,3 +68,13 @@ loadModules('events', (event) => {
   if (!event?.name) return;
   const handler = (...args) => {
     try {
+      event.execute(...args, client);
+    } catch (error) {
+      logger.error(`Unhandled error in event ${event.name}:`, error);
+    }
+  };
+  if (event.once) client.once(event.name, handler);
+  else client.on(event.name, handler);
+});
+
+startScheduler(client);
