@@ -58,3 +58,13 @@ function loadModules(folder, register) {
 }
 
 loadModules('commands', (command) => {
+  if (command?.data?.name) client.commands.set(command.data.name, command);
+});
+loadModules('components', (component) => {
+  if (component?.prefix) client.components.set(component.prefix, component);
+});
+
+loadModules('events', (event) => {
+  if (!event?.name) return;
+  const handler = (...args) => {
+    try {
