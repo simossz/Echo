@@ -7,3 +7,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 function walk(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) return walk(full);
