@@ -38,3 +38,13 @@ const client = new Client({
 // Shared services, reachable from every handler via `interaction.client.services`.
 client.services = {
   config,
+  logger,
+  db: createStore(initDatabase(config, logger), config),
+  ai: createAIService(config, logger),
+  wiki: createWikiService(logger),
+};
+
+client.commands = new Collection();
+client.components = new Collection();
+
+/** Load modules from a folder and call a registration function on each. */
