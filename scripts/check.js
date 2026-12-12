@@ -12,3 +12,6 @@ function walk(dir) {
     if (entry.isDirectory()) return walk(full);
     return entry.name.endsWith('.js') ? [full] : [];
   });
+}
+
+const root = path.resolve(__dirname, '..');
