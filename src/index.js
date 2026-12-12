@@ -48,3 +48,13 @@ client.commands = new Collection();
 client.components = new Collection();
 
 /** Load modules from a folder and call a registration function on each. */
+function loadModules(folder, register) {
+  const dir = path.join(__dirname, folder);
+  if (!fs.existsSync(dir)) return;
+  for (const file of fs.readdirSync(dir).filter((name) => name.endsWith('.js'))) {
+    const module = require(path.join(dir, file));
+    register(module);
+  }
+}
+
+loadModules('commands', (command) => {
