@@ -78,3 +78,11 @@ loadModules('events', (event) => {
 });
 
 startScheduler(client);
+
+process.on('unhandledRejection', (error) => logger.error('Unhandled rejection:', error));
+process.on('uncaughtException', (error) => logger.error('Uncaught exception:', error));
+
+client.login(config.token).catch((error) => {
+  logger.error('Failed to log in:', error);
+  process.exit(1);
+});
