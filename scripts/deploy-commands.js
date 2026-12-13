@@ -23,3 +23,7 @@ const rest = new REST({ version: '10' }).setToken(token);
 const route = guildId
   ? Routes.applicationGuildCommands(clientId, guildId)
   : Routes.applicationCommands(clientId);
+
+(async () => {
+  try {
+    console.log(`Registering ${commands.length} slash commands ${guildId ? 'in dev guild' : 'globally'}…`);
