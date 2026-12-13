@@ -22,3 +22,7 @@ const Database = require('better-sqlite3');
 const config = require('../src/config');
 const { createStore } = require('../src/database/store');
 const db = new Database(':memory:');
+db.exec(fs.readFileSync(path.join(root, 'database', 'schema.sql'), 'utf8'));
+const store = createStore(db, config);
+const settings = store.guilds.ensure('g1');
+if (settings.hof_threshold !== 10) throw new Error('default settings failed');
