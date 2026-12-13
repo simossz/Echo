@@ -31,3 +31,6 @@ const route = guildId
     console.log('Slash commands registered successfully.');
   } catch (error) {
     console.error('Failed to register slash commands:', error);
+    process.exit(1);
+  }
+})();
