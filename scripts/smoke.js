@@ -8,3 +8,7 @@ const folders = ['commands', 'components', 'events', 'tasks'];
 
 for (const folder of folders) {
   const dir = path.join(root, folder);
+  for (const file of fs.readdirSync(dir).filter((name) => name.endsWith('.js'))) {
+    const module = require(path.join(dir, file));
+    if (module.data?.toJSON) module.data.toJSON();
+    console.log(`ok  ${folder}/${file}`);
