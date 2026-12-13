@@ -26,3 +26,8 @@ db.exec(fs.readFileSync(path.join(root, 'database', 'schema.sql'), 'utf8'));
 const store = createStore(db, config);
 const settings = store.guilds.ensure('g1');
 if (settings.hof_threshold !== 10) throw new Error('default settings failed');
+store.guilds.set('g1', { hof_threshold: 7 });
+if (store.guilds.get('g1').hof_threshold !== 7) throw new Error('settings update failed');
+store.birthdays.set('g1', 'u1', 18, 12, 1995);
+if (store.birthdays.onDate('g1', 18, 12).length !== 1) throw new Error('birthdays failed');
+store.capsules.create('g1', 'u1', 'c1', 'hello', Date.now() - 1);
