@@ -11,3 +11,7 @@ const commands = [];
 const commandsDir = path.join(__dirname, '..', 'src', 'commands');
 for (const file of fs.readdirSync(commandsDir).filter((name) => name.endsWith('.js') && name !== 'index.js')) {
   const command = require(path.join(commandsDir, file));
+  if (command?.data) commands.push(command.data.toJSON());
+}
+
+if (!token || !clientId) {
