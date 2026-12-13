@@ -20,3 +20,5 @@ const files = [...walk(path.join(root, 'src')), ...walk(path.join(root, 'scripts
 for (const file of files) {
   execFileSync(process.execPath, ['--check', file], { stdio: 'inherit' });
 }
+
+console.log(`Syntax OK (${files.length} files).`);
