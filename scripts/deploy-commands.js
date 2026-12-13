@@ -15,3 +15,6 @@ for (const file of fs.readdirSync(commandsDir).filter((name) => name.endsWith('.
 }
 
 if (!token || !clientId) {
+  console.error('DISCORD_TOKEN and CLIENT_ID are required to deploy commands.');
+  process.exit(1);
+}
