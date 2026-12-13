@@ -12,3 +12,7 @@ for (const folder of folders) {
     const module = require(path.join(dir, file));
     if (module.data?.toJSON) module.data.toJSON();
     console.log(`ok  ${folder}/${file}`);
+  }
+}
+require(path.join(root, 'utils', 'ai'));
+require(path.join(root, 'services', 'wiki'));
