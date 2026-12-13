@@ -31,3 +31,8 @@ if (store.guilds.get('g1').hof_threshold !== 7) throw new Error('settings update
 store.birthdays.set('g1', 'u1', 18, 12, 1995);
 if (store.birthdays.onDate('g1', 18, 12).length !== 1) throw new Error('birthdays failed');
 store.capsules.create('g1', 'u1', 'c1', 'hello', Date.now() - 1);
+if (store.capsules.due(Date.now()).length !== 1) throw new Error('capsules failed');
+if (!store.hallOfFame.create('g1', 'm1', 'c1', 'u1', 'great', 7)) throw new Error('hall of fame failed');
+if (store.hallOfFame.create('g1', 'm1', 'c1', 'u1', 'great', 7)) throw new Error('hall of fame duplicate guard failed');
+store.checkins.ensureWeek('g1', '2026-01-05', [{ key: 'great' }]);
+store.checkins.vote('g1', '2026-01-05', 'great');
