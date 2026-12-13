@@ -36,3 +36,6 @@ if (!store.hallOfFame.create('g1', 'm1', 'c1', 'u1', 'great', 7)) throw new Erro
 if (store.hallOfFame.create('g1', 'm1', 'c1', 'u1', 'great', 7)) throw new Error('hall of fame duplicate guard failed');
 store.checkins.ensureWeek('g1', '2026-01-05', [{ key: 'great' }]);
 store.checkins.vote('g1', '2026-01-05', 'great');
+if (store.checkins.week('g1', '2026-01-05')[0].votes !== 1) throw new Error('checkins failed');
+console.log('Database smoke test passed.');
+console.log('Smoke test passed.');
