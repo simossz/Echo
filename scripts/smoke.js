@@ -16,3 +16,9 @@ for (const folder of folders) {
 }
 require(path.join(root, 'utils', 'ai'));
 require(path.join(root, 'services', 'wiki'));
+
+// In-memory repository smoke test.
+const Database = require('better-sqlite3');
+const config = require('../src/config');
+const { createStore } = require('../src/database/store');
+const db = new Database(':memory:');
