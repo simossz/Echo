@@ -27,3 +27,7 @@ const route = guildId
 (async () => {
   try {
     console.log(`Registering ${commands.length} slash commands ${guildId ? 'in dev guild' : 'globally'}…`);
+    await rest.put(route, { body: commands });
+    console.log('Slash commands registered successfully.');
+  } catch (error) {
+    console.error('Failed to register slash commands:', error);
