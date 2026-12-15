@@ -34,3 +34,8 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+*.swo
+
+# Coverage / test output
+coverage/
+.nyc_output/
