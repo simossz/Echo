@@ -39,3 +39,7 @@ Thumbs.db
 # Coverage / test output
 coverage/
 .nyc_output/
+
+# Build output (not used yet, kept for the future dashboard)
+dist/
+build/
