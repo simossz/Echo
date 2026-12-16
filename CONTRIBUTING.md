@@ -16,3 +16,8 @@ Thanks for helping make Echo better. This document explains the conventions used
 - **Respect the module layout:** commands go in `src/commands/`, interaction handlers in `src/components/`, gateway events in `src/events/`, scheduled work in `src/tasks/`, and database queries in `src/database/repositories/`.
 - **Every database row is scoped by `guild_id`.** Never write a query that assumes a single server.
 - **Never commit secrets.** `.env`, database files, and logs are ignored by Git.
+
+## Code style
+
+- CommonJS (`require` / `module.exports`), no transpiler.
+- 2-space indentation, semicolons, single quotes.
