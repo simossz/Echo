@@ -30,3 +30,7 @@ Thanks for helping make Echo better. This document explains the conventions used
 npm run check
 npm run smoke
 ```
+
+Then describe what changed, why, and how you tested it. Screenshots of embeds are appreciated for UI changes.
+
+## Reporting bugs
