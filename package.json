@@ -2,3 +2,7 @@
   "name": "echo-discord-bot",
   "version": "1.0.0",
   "private": false,
+  "description": "Echo — community memory, voice, and conversation resonance for Discord.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
