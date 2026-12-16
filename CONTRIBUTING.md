@@ -25,3 +25,8 @@ Thanks for helping make Echo better. This document explains the conventions used
 - Reuse helpers from `src/utils/embeds.js` and `src/utils/time.js` for consistent visuals and timestamps.
 
 ## Before opening a pull request
+
+```bash
+npm run check
+npm run smoke
+```
