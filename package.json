@@ -21,3 +21,7 @@
     "community",
     "node-cron",
     "sqlite"
+  ],
+  "author": "Echo contributors",
+  "license": "MIT",
+  "dependencies": {
