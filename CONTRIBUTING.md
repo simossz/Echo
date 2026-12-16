@@ -12,3 +12,7 @@ Thanks for helping make Echo better. This document explains the conventions used
 ## Ground rules
 
 - **All user-facing text must be in English** — command names, descriptions, button labels, modal titles, embed fields, and error messages.
+- **Keep commands small.** Prefer background automations in `src/tasks/` over new manual commands where possible.
+- **Respect the module layout:** commands go in `src/commands/`, interaction handlers in `src/components/`, gateway events in `src/events/`, scheduled work in `src/tasks/`, and database queries in `src/database/repositories/`.
+- **Every database row is scoped by `guild_id`.** Never write a query that assumes a single server.
+- **Never commit secrets.** `.env`, database files, and logs are ignored by Git.
