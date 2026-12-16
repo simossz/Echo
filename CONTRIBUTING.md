@@ -34,3 +34,7 @@ npm run smoke
 Then describe what changed, why, and how you tested it. Screenshots of embeds are appreciated for UI changes.
 
 ## Reporting bugs
+
+Open an issue with: what you expected, what happened, your Node.js version, and the relevant log lines (with tokens removed).
+
+By contributing, you agree that your work is licensed under the MIT License.
