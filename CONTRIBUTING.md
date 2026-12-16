@@ -21,3 +21,7 @@ Thanks for helping make Echo better. This document explains the conventions used
 
 - CommonJS (`require` / `module.exports`), no transpiler.
 - 2-space indentation, semicolons, single quotes.
+- Async code uses `async/await`; always catch errors in event and task handlers so one failed guild cannot stop the scheduler.
+- Reuse helpers from `src/utils/embeds.js` and `src/utils/time.js` for consistent visuals and timestamps.
+
+## Before opening a pull request
