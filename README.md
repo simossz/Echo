@@ -18,3 +18,23 @@ Everything in this repository — commands, descriptions, buttons, modals, embed
 | 4 | **Birthdays & anniversaries** | `/birthday set`, `/birthday remove`, `/birthday list`. Echo posts automatic greetings on the right day and celebrates server join anniversaries too. |
 | 5 | **On This Day** | Once a day, Echo fetches a real historical event for today from the Wikimedia "On This Day" API and posts a short embed. No command needed. |
 | 6 | **Time capsule** | `/capsule` stores a message with a future date or a quick interval (1 day / 1 week / 1 month) and republishes it automatically, tagging the author. |
+| 7 | **Kudos board** | `/kudos` sends public or anonymous appreciation to another member and posts a polished embed in the Kudos channel. |
+| 8 | **Hall of Fame** | A configurable ⭐ reaction threshold (default 5–10, never 1) automatically saves and reposts popular messages, with duplicate protection. |
+| 9 | **Weekly check-in** | Once a week Echo posts a message with 3–4 quick buttons and aggregates votes anonymously, with a clean results summary. No command needed. |
+| 10 | **Suggestions & feedback** | `/suggest` posts an idea publicly or anonymously with 👍 / 👎 voting buttons. |
+| 11 | **Server Wrapped** | `/wrapped` builds a monthly or yearly Spotify-Wrapped-style recap: top channels, Hall of Fame highlights, total kudos, and milestones. |
+
+### Roadmap (not implemented yet — architecture is ready)
+
+- **Web Dashboard**: a dedicated site for server configuration and stats, synced with the same settings database.
+- **Interactive polls (`/poll`)**: button-based polls with live percentage bars and automatic closing.
+
+---
+
+## Commands
+
+| Command | Description | Access |
+|---|---|---|
+| `/setup` | Open the admin configuration panel | Administrators |
+| `/recap [limit]` | Summarize recent messages in the current channel (ephemeral) | Everyone |
+| `/birthday set` | Register your birthday (day, month, optional year) | Everyone |
