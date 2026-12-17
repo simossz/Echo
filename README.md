@@ -156,3 +156,21 @@ Each guild is identified by its `guild_id` in every table, so settings and data 
 Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. In short:
 
 ```bash
+git checkout -b feature/your-feature
+npm run check
+npm run smoke
+git commit -m "Add your feature"
+git push origin feature/your-feature
+```
+
+Keep all user-facing strings in English, follow the existing module layout, and add tests or notes for behavior changes where relevant.
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE). Use it, fork it, improve it — just keep the attribution.
+
+---
+
+*Made with resonance. Echo remembers what matters.*
