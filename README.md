@@ -116,3 +116,23 @@ On first start, Echo creates `data/echo.db` and all tables automatically. Run `/
 All variables live in `.env` (never commit this file). See `.env.example` for the documented template.
 
 | Variable | Required | Description |
+|---|---|---|
+| `DISCORD_TOKEN` | Yes | Bot token from the Discord Developer Portal. |
+| `CLIENT_ID` | Yes | Application client ID, used to register slash commands. |
+| `GUILD_ID` | No | Dev server ID. When set, slash commands register only there and update instantly. |
+| `OWNER_ID` | No | Your user ID, used for optional owner-only diagnostics. |
+| `DATABASE_PATH` | No | Path to the SQLite file. Default: `./data/echo.db`. |
+| `TIMEZONE` | No | IANA timezone for scheduled tasks. Default: `UTC`. |
+| `LOG_LEVEL` | No | `debug`, `info`, `warn`, or `error`. Default: `info`. |
+| `OPENAI_API_KEY` | No | Enables AI-powered `/recap`. Leave empty to use the built-in extractive fallback. |
+| `OPENAI_MODEL` | No | Model used when the key is set. Default: `gpt-4o-mini`. |
+
+> **AI integration:** `src/utils/ai.js` is a small adapter. Replace or extend `summarize()` to plug in any provider (OpenAI, Anthropic, a local model). Without a key, Echo still produces a clean bullet summary from the most reacted and longest messages.
+
+---
+
+## Project structure
+
+```text
+src/
+├── index.js              Client bootstrap and service wiring
