@@ -77,3 +77,23 @@ npm install
 ### 3. Create the environment file
 
 ```bash
+cp .env.example .env      # Windows: copy .env.example .env
+```
+
+Fill in the values (see [Environment variables](#environment-variables)). At minimum you need `DISCORD_TOKEN` and `CLIENT_ID`.
+
+### 4. Invite the bot
+
+Create an invite URL with these scopes and permissions:
+
+```text
+https://discord.com/api/oauth2/authorize?client_id=YOUR_CLIENT_ID&permissions=8&scope=bot%20applications.commands
+```
+
+(For production, replace `permissions=8` with least-privilege permissions: view channels, send messages, embed links, add reactions, read message history, use external emojis, and send messages in threads.)
+
+### 5. Register slash commands
+
+```bash
+npm run deploy:commands
+```
