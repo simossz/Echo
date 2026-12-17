@@ -136,3 +136,23 @@ All variables live in `.env` (never commit this file). See `.env.example` for th
 ```text
 src/
 ├── index.js              Client bootstrap and service wiring
+├── config.js             Environment + defaults
+├── commands/             Slash commands
+├── components/           Button, modal, and select-menu handlers
+├── events/               Gateway event listeners
+├── tasks/                node-cron automations
+├── services/             External APIs (Wikimedia)
+├── database/             SQLite connection, schema, repositories
+└── utils/                Logger, embeds, time, permissions, AI adapter
+scripts/                  Command deployment and syntax check
+```
+
+Each guild is identified by its `guild_id` in every table, so settings and data are isolated per server and ready to be read by a future web dashboard.
+
+---
+
+## Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. In short:
+
+```bash
