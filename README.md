@@ -97,3 +97,22 @@ https://discord.com/api/oauth2/authorize?client_id=YOUR_CLIENT_ID&permissions=8&
 ```bash
 npm run deploy:commands
 ```
+
+If `GUILD_ID` is set, commands are registered instantly in that one server (ideal for development). If it is empty, they are registered globally (can take up to an hour to propagate).
+
+### 6. Start the bot
+
+```bash
+npm run dev     # development, auto-restart on file changes
+npm start       # production
+```
+
+On first start, Echo creates `data/echo.db` and all tables automatically. Run `/setup` in your server to configure channels and schedules.
+
+---
+
+## Environment variables
+
+All variables live in `.env` (never commit this file). See `.env.example` for the documented template.
+
+| Variable | Required | Description |
