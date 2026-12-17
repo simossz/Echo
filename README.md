@@ -56,3 +56,24 @@ Background automations (welcome, birthdays, On This Day, capsules, weekly check-
 - **Server Members Intent** and **Message Content Intent** enabled in the Discord Developer Portal (the bot uses message content for recap and stats)
 
 > **Note:** `better-sqlite3` is a native module. If installation fails, make sure you have a C++ build toolchain installed (e.g. Visual Studio Build Tools on Windows, `build-essential` on Linux) or use a Node version with prebuilt binaries available.
+
+---
+
+## Installation & local run
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/simossz/echo-discord-bot.git
+cd echo-discord-bot
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Create the environment file
+
+```bash
