@@ -38,3 +38,21 @@ Everything in this repository — commands, descriptions, buttons, modals, embed
 | `/setup` | Open the admin configuration panel | Administrators |
 | `/recap [limit]` | Summarize recent messages in the current channel (ephemeral) | Everyone |
 | `/birthday set` | Register your birthday (day, month, optional year) | Everyone |
+| `/birthday remove` | Remove your birthday | Everyone |
+| `/birthday list` | List birthdays in this server | Everyone |
+| `/capsule` | Write a message to the future | Everyone |
+| `/kudos` | Send appreciation to a member | Everyone |
+| `/suggest` | Share an idea or feedback | Everyone |
+| `/wrapped [period]` | Generate a server recap embed | Everyone |
+
+Background automations (welcome, birthdays, On This Day, capsules, weekly check-in, Hall of Fame) require **no commands**.
+
+---
+
+## Prerequisites
+
+- **Node.js 20 or newer** (includes global `fetch` and `node --watch`)
+- A **Discord application** with a bot token
+- **Server Members Intent** and **Message Content Intent** enabled in the Discord Developer Portal (the bot uses message content for recap and stats)
+
+> **Note:** `better-sqlite3` is a native module. If installation fails, make sure you have a C++ build toolchain installed (e.g. Visual Studio Build Tools on Windows, `build-essential` on Linux) or use a Node version with prebuilt binaries available.
