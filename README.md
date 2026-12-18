@@ -64,8 +64,8 @@ Background automations (welcome, birthdays, On This Day, capsules, weekly check-
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/simossz/echo-discord-bot.git
-cd echo-discord-bot
+git clone https://github.com/simossz/Echo.git
+cd Echo
 ```
 
 ### 2. Install dependencies
