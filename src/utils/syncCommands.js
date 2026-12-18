@@ -5,12 +5,12 @@ const { REST, Routes } = require('discord.js');
 
 /**
  * Register slash commands only when their definitions actually changed.
- * Called once from the ready event, so normal restarts never re-PUT commands.
+ * Called once from the clientReady event, so normal restarts never re-PUT commands.
  */
 async function syncCommands(client) {
   const { config, logger, db } = client.services;
-  if (!config.token || !config.clientId) {
-    logger.warn('Command sync skipped: DISCORD_TOKEN or CLIENT_ID is missing.');
+  if (!config.token) {
+    logger.warn('Command sync skipped: DISCORD_TOKEN is missing.');
     return;
   }
 
@@ -19,17 +19,25 @@ async function syncCommands(client) {
   const key = `commands:sync:${config.guildId || 'global'}`;
   if (db.taskState.get(key) === hash) return;
 
-  const rest = new REST({ version: '10' }).setToken(config.token);
-  const route = config.guildId
-    ? Routes.applicationGuildCommands(config.clientId, config.guildId)
-    : Routes.applicationCommands(config.clientId);
+  // CLIENT_ID is optional: the bot application ID is available on the client.
+  const applicationId = config.clientId || client.application?.id;
+  if (!applicationId) {
+    logger.error('Command sync failed: no application ID available. Set CLIENT_ID in the environment.');
+    return;
+  }
 
   try {
+    const rest = new REST({ version: '10' }).setToken(config.token);
+    const route = config.guildId
+      ? Routes.applicationGuildCommands(applicationId, config.guildId)
+      : Routes.applicationCommands(applicationId);
+
+    logger.info(`Registering ${definitions.length} slash commands ${config.guildId ? `in guild ${config.guildId}` : 'globally'}…`);
     await rest.put(route, { body: definitions });
     db.taskState.set(key, hash);
-    logger.info(`Registered ${definitions.length} slash commands ${config.guildId ? 'in guild ' + config.guildId : 'globally'}`);
+    logger.info(`Registered ${definitions.length} slash commands successfully.`);
   } catch (error) {
-    logger.error('Slash command registration failed. Check CLIENT_ID, DISCORD_TOKEN and the applications.commands invite scope:', error);
+    logger.error('Slash command registration failed. Check the bot permissions and the applications.commands invite scope:', error);
   }
 }
 

@@ -123,7 +123,7 @@ All variables live in `.env` (never commit this file). See `.env.example` for th
 | Variable | Required | Description |
 |---|---|---|
 | `DISCORD_TOKEN` | Yes | Bot token from the Discord Developer Portal. |
-| `CLIENT_ID` | Yes | Application client ID, used to register slash commands. |
+| `CLIENT_ID` | Recommended | Application client ID, used to register slash commands. Auto-detected from the token while the bot runs; required by `npm run deploy:commands`. |
 | `GUILD_ID` | No | Dev server ID. When set, slash commands register only there and update instantly. |
 | `OWNER_ID` | No | Your user ID, used for optional owner-only diagnostics. |
 | `DATABASE_PATH` | No | Path to the SQLite file. Default: `./data/echo.db`. |

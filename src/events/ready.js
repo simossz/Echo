@@ -4,7 +4,7 @@ const { ActivityType } = require('discord.js');
 const { syncCommands } = require('../utils/syncCommands');
 
 module.exports = {
-  name: 'ready',
+  name: 'clientReady',
   once: true,
   async execute(client) {
     const { logger, db } = client.services;
