@@ -94,7 +94,7 @@ async function handle(interaction) {
         });
       }
 
-      await channel.send({
+      const posted = await channel.send({
         embeds: [embed({
           title: 'A new voice joins Echo',
           description: `> ${answer}`,
@@ -107,6 +107,13 @@ async function handle(interaction) {
           footerText: 'Bounced from the interactive welcome',
         })],
       });
+
+      try {
+        await posted.react('👋');
+      } catch {
+        // Missing reaction permission must not block the introduction itself.
+        logger.debug(`Could not react to welcome message in guild ${guildId}`);
+      }
 
       db.introductions.record(guildId, interaction.user.id, answer);
 
