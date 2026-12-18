@@ -38,6 +38,14 @@ CREATE TABLE IF NOT EXISTS member_joins (
   PRIMARY KEY (guild_id, user_id)
 );
 
+CREATE TABLE IF NOT EXISTS introductions (
+  guild_id    TEXT NOT NULL,
+  user_id     TEXT NOT NULL,
+  answer      TEXT NOT NULL,
+  created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (guild_id, user_id)
+);
+
 CREATE TABLE IF NOT EXISTS capsules (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   guild_id    TEXT NOT NULL,

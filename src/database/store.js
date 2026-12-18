@@ -10,6 +10,7 @@ function createStore(database, config) {
     guilds: require('./repositories/guilds')(database, config),
     birthdays: require('./repositories/birthdays')(database),
     memberJoins: require('./repositories/memberJoins')(database),
+    introductions: require('./repositories/introductions')(database),
     capsules: require('./repositories/capsules')(database),
     kudos: require('./repositories/kudos')(database),
     hallOfFame: require('./repositories/hallOfFame')(database),
