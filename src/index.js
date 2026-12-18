@@ -66,9 +66,9 @@ loadModules('components', (component) => {
 
 loadModules('events', (event) => {
   if (!event?.name) return;
-  const handler = (...args) => {
+  const handler = async (...args) => {
     try {
-      event.execute(...args, client);
+      await event.execute(...args, client);
     } catch (error) {
       logger.error(`Unhandled error in event ${event.name}:`, error);
     }

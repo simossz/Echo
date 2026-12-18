@@ -35,6 +35,7 @@ Everything in this repository — commands, descriptions, buttons, modals, embed
 
 | Command | Description | Access |
 |---|---|---|
+| `/help` | List every available command and automation | Everyone |
 | `/setup` | Open the admin configuration panel | Administrators |
 | `/recap [limit]` | Summarize recent messages in the current channel (ephemeral) | Everyone |
 | `/birthday set` | Register your birthday (day, month, optional year) | Everyone |
@@ -92,13 +93,17 @@ https://discord.com/api/oauth2/authorize?client_id=YOUR_CLIENT_ID&permissions=8&
 
 (For production, replace `permissions=8` with least-privilege permissions: view channels, send messages, embed links, add reactions, read message history, use external emojis, and send messages in threads.)
 
-### 5. Register slash commands
+### 5. Slash commands
+
+Echo registers its commands automatically on the first successful start after a definition changes — only when needed, so normal restarts are cheap. You can also register them manually at any time:
 
 ```bash
 npm run deploy:commands
 ```
 
-If `GUILD_ID` is set, commands are registered instantly in that one server (ideal for development). If it is empty, they are registered globally (can take up to an hour to propagate).
+If `GUILD_ID` is set, commands are registered instantly in that one server (ideal for development). If it is empty, they are registered globally (can take up to an hour to propagate the first time).
+
+> Make sure the bot was invited with the **`applications.commands`** scope, not just `bot`. Without it, Discord will never show slash commands even though the bot is in the server.
 
 ### 6. Start the bot
 
